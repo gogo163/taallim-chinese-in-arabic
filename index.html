@@ -61,6 +61,19 @@
     padding:9px 16px; border-radius:999px; white-space:nowrap;
   }
 
+
+  .curr-pick{ display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:6px 0 4px; }
+  .curr-card{
+    display:flex; flex-direction:column; gap:6px; text-align:right; cursor:pointer;
+    background:var(--ink-2); border:2px solid rgba(150,110,40,0.25); border-radius:18px;
+    padding:14px 12px; font-family:'Tajawal',sans-serif; color:var(--paper);
+  }
+  .curr-card:active{ transform:scale(.98); }
+  .curr-card .cz{ font-family:'Noto Serif SC',serif; font-size:1.7rem; line-height:1; color:var(--seal); }
+  .curr-card b{ font-size:0.92rem; font-weight:800; line-height:1.5; }
+  .curr-card span{ font-size:0.74rem; color:var(--text-dim); line-height:1.6; }
+  .curr-card.new{ border-color:#1F7A8C; background:#EAF4F6; }
+  .curr-card.new .cz{ color:#1F7A8C; }
   .path-section{ padding:20px 0 10px; position:relative; }
   .path-title{ text-align:center; font-size:0.95rem; font-weight:800; color:var(--text-soft); margin-bottom:26px; }
 
@@ -245,7 +258,20 @@
     <a class="go" id="continueBtn" href="#">استمر</a>
   </div>
 
-  <div class="path-section">
+  <div class="curr-pick">
+    <a class="curr-card" id="oldCurrCard" href="#oldPath">
+      <div class="cz">旧</div>
+      <b>المنهج القديم<br>HSK 2.0</b>
+      <span>المستويات من 1 لـ 4، وكمّل من حيث وقفت.</span>
+    </a>
+    <a class="curr-card new" href="hsk30-path.html">
+      <div class="cz">新</div>
+      <b>المنهج الجديد<br>HSK 3.0</b>
+      <span id="hsk30Sub">المستوى الأول مجاني</span>
+    </a>
+  </div>
+
+  <div class="path-section" id="oldPath">
     <div class="path-title">مسار التعلّم</div>
     <div class="path" id="pathContainer">
 
@@ -302,6 +328,7 @@
           <div class="node-label">مستوى HSK4</div>
         </a>
       </div>
+
 
       <div class="path-node">
         <a href="writing.html" style="text-align:center;">
@@ -404,6 +431,12 @@
   document.getElementById('hsk2Badge').textContent = `${hsk2Done}/10`;
   document.getElementById('hsk3Badge').textContent = `${hsk3Done}/10`;
   document.getElementById('hsk4Badge').textContent = `${hsk4Done}/10`;
+  const hsk30Done = state.lastCompletedByLevel['HSK30_1'] || 0;
+  if (hsk30Done > 0) document.getElementById('hsk30Sub').textContent = `خلّصت ${hsk30Done} من 21 درس`;
+  document.getElementById('oldCurrCard').addEventListener('click', function(e){
+    e.preventDefault();
+    document.getElementById('oldPath').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
 
   /* ---- تفعيل عقدة تجربة النطق (كودولار بينادي enableSpeech بعد تحميل الصفحة) ---- */
   function showSpeechNode(){

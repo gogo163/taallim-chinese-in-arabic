@@ -198,6 +198,7 @@
 <script src="hsk2-data.js"></script>
 <script src="hsk3-data.js"></script>
 <script src="hsk4-data.js"></script>
+<script src="hsk30-level1-data.js"></script>
 <script src="progress.js"></script>
 <script>
   /* ---- read level + lesson number from URL: lesson.html?level=1&l=3 ---- */
@@ -208,17 +209,19 @@
     1: { data: typeof HSK1_LESSONS !== 'undefined' ? HSK1_LESSONS : [], label: 'HSK1', hub: 'hsk1.html' },
     2: { data: typeof HSK2_LESSONS !== 'undefined' ? HSK2_LESSONS : [], label: 'HSK2', hub: 'hsk2-path.html' },
     3: { data: typeof HSK3_LESSONS !== 'undefined' ? HSK3_LESSONS : [], label: 'HSK3', hub: 'hsk3-path.html' },
-    4: { data: typeof HSK4_LESSONS !== 'undefined' ? HSK4_LESSONS : [], label: 'HSK4', hub: 'hsk4-path.html' }
+    4: { data: typeof HSK4_LESSONS !== 'undefined' ? HSK4_LESSONS : [], label: 'HSK4', hub: 'hsk4-path.html' },
+    30: { data: typeof HSK30_LEVEL1_LESSONS !== 'undefined' ? HSK30_LEVEL1_LESSONS : [], label: 'HSK30_1', title: 'HSK 3.0 — المستوى 1', hub: 'hsk30-path.html' }
   };
   const levelInfo = LEVEL_MAP[level] || LEVEL_MAP[1];
   const LESSONS = levelInfo.data;
   const levelLabel = levelInfo.label;
+  const levelTitle = levelInfo.title || levelInfo.label;  /* levelLabel = مفتاح التقدم، levelTitle = اللي بيظهر للمستخدم */
   const hubPage = levelInfo.hub;
   const lesson = LESSONS.find(l => l.id === lessonId);
   const total = LESSONS.length;
 
   document.getElementById('backLink').href = hubPage;
-  document.getElementById('backLink').textContent = `→ رجوع لدروس ${levelLabel}`;
+  document.getElementById('backLink').textContent = `→ رجوع لدروس ${levelTitle}`;
   document.getElementById('backLink2').href = hubPage;
 
   /* ---- تطبيع الكلمات: HSK1 بيستخدم char/ar/ex_zh، HSK2 بيستخدم hanzi/meaning_ar/example{} ---- */
@@ -255,13 +258,13 @@
   if (!lesson) {
     document.getElementById('lessonTitle').textContent = 'الدرس مش موجود';
   } else {
-    document.title = `الدرس ${lesson.id}: ${lesson.title} — ${levelLabel} — تعلّم الصيني`;
-    document.getElementById('eyebrow').textContent = `${levelLabel} — الدرس ${lesson.id} من ${total}`;
+    document.title = `الدرس ${lesson.id}: ${lesson.title} — ${levelTitle} — تعلّم الصيني`;
+    document.getElementById('eyebrow').textContent = `${levelTitle} — الدرس ${lesson.id} من ${total}`;
     document.getElementById('lessonTitle').textContent = lesson.title;
     document.getElementById('lessonDesc').textContent = `${lesson.words.length} كلمة أساسية في الدرس ده.`;
     document.getElementById('progressBar').style.width = `${(lesson.id/total)*100}%`;
-    document.getElementById('progressLabel').textContent = `الدرس ${lesson.id} من ${total} — مستوى ${levelLabel}`;
-    document.getElementById('pageFooter').textContent = `تعلّم 中文 — الدرس ${lesson.id} من ${total} — مستوى ${levelLabel}`;
+    document.getElementById('progressLabel').textContent = `الدرس ${lesson.id} من ${total} — مستوى ${levelTitle}`;
+    document.getElementById('pageFooter').textContent = `تعلّم 中文 — الدرس ${lesson.id} من ${total} — مستوى ${levelTitle}`;
 
     const list = document.getElementById('vocabList');
     lesson.words.forEach((raw, idx) => {
