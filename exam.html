@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>امتحان المستوى</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#FBF6EA; --ink-2:#FFFFFF; --paper:#241F16;
+    --seal:#B23A2E; --seal-dark:#8C2C22; --gold:#A8792B; --jade:#2F4F47; --ok:#2F6F5E; --bad:#B23A2E;
+    --text-soft:#5C5240; --text-dim:#7A7260; --line:rgba(150,110,40,0.25);
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+  body{
+    background:var(--ink); color:var(--paper); font-family:'Tajawal',sans-serif;
+    max-width:480px; margin:0 auto; min-height:100vh;
+    padding:calc(14px + env(safe-area-inset-top,0px)) 18px calc(28px + env(safe-area-inset-bottom,0px));
+  }
+  a{ text-decoration:none; color:inherit; }
+  .zh{ font-family:'Noto Serif SC',serif; }
+  h1,h2{ font-family:'Amiri',serif; }
+  .top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; font-size:.85rem; font-weight:700; color:var(--text-soft); }
+  .card{ background:var(--ink-2); border:1px solid var(--line); border-radius:20px; padding:18px; box-shadow:0 10px 24px rgba(36,31,22,.06); }
+  .btn{ display:block; width:100%; border:none; border-radius:14px; padding:13px; font-family:inherit; font-size:.95rem; font-weight:800; cursor:pointer; text-align:center; }
+  .btn.primary{ background:var(--seal); color:var(--ink); }
+  .btn.primary:disabled{ background:#D9CDBB; color:#8A8270; cursor:not-allowed; }
+  .btn.ghost{ background:transparent; color:var(--text-soft); border:1.5px solid var(--line); margin-top:10px; }
+  .btn.link{ background:none; color:var(--text-dim); font-size:.8rem; font-weight:700; margin-top:6px; text-decoration:underline; }
+  .intro h1{ font-size:1.5rem; margin-bottom:6px; }
+  .intro p{ color:var(--text-soft); font-size:.88rem; line-height:1.8; margin-bottom:10px; }
+  .secs{ list-style:none; margin:10px 0 16px; display:flex; flex-direction:column; gap:8px; }
+  .secs li{ display:flex; justify-content:space-between; font-size:.85rem; background:var(--ink); border-radius:12px; padding:9px 12px; }
+  .bar{ height:7px; background:#E9DFCB; border-radius:99px; overflow:hidden; margin-bottom:6px; }
+  .bar i{ display:block; height:100%; width:0; background:var(--seal); transition:width .25s; }
+  .meta{ display:flex; justify-content:space-between; font-size:.78rem; color:var(--text-dim); font-weight:700; margin-bottom:12px; }
+  .sec-tag{ display:inline-block; font-size:.72rem; font-weight:800; background:var(--jade); color:#fff; padding:3px 12px; border-radius:99px; margin-bottom:10px; }
+  .prompt{ font-size:.95rem; font-weight:800; line-height:1.8; margin-bottom:12px; }
+  .big{ font-size:2.4rem; text-align:center; margin:8px 0 14px; line-height:1.3; }
+  .sent{ font-size:1.35rem; text-align:center; margin:6px 0 4px; line-height:1.7; }
+  .hint{ font-size:.8rem; color:var(--text-dim); text-align:center; margin-bottom:12px; line-height:1.7; }
+  .play{ display:block; margin:6px auto 14px; width:74px; height:74px; border-radius:50%; border:none; background:var(--jade); color:#fff; font-size:1.8rem; cursor:pointer; }
+  .play:active{ transform:scale(.95); }
+  .opts{ display:flex; flex-direction:column; gap:10px; }
+  .opt{ text-align:right; font-family:inherit; font-size:.95rem; font-weight:700; padding:13px 14px; border-radius:14px; border:2px solid var(--line); background:var(--ink-2); color:var(--paper); cursor:pointer; line-height:1.6; }
+  .opt.zhopt{ font-family:'Noto Serif SC',serif; font-size:1.2rem; text-align:center; }
+  .opt.sel{ border-color:var(--seal); background:#FBEDEA; }
+  .res-score{ text-align:center; margin:8px 0 14px; }
+  .res-score .num{ font-family:'Amiri',serif; font-size:3rem; font-weight:700; }
+  .res-score.pass .num{ color:var(--ok); } .res-score.fail .num{ color:var(--bad); }
+  .res-score .verdict{ font-weight:800; font-size:1rem; }
+  .rows{ list-style:none; margin:10px 0 16px; display:flex; flex-direction:column; gap:8px; }
+  .rows li{ display:flex; justify-content:space-between; font-size:.85rem; background:var(--ink); border-radius:12px; padding:9px 12px; font-weight:700; }
+  .wrong{ border-top:1px dashed var(--line); padding:12px 0; font-size:.85rem; line-height:1.8; }
+  .wrong b{ color:var(--seal-dark); } .wrong .ok{ color:var(--ok); font-weight:800; }
+  .center{ text-align:center; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a href="exams.html">→ الامتحانات</a>
+  <span id="timer"></span>
+</div>
+<div id="screen"></div>
+
+<script src="progress.js"></script>
+<script src="premium.js"></script>
+<script>
+/* ============ الإعدادات ============ */
+var REQUIRE_COMPLETION = true;   /* true = الامتحان يُفتح بعد إنهاء دروس المستوى (مع رابط "ابدأ على أي حال") */
+var PASS_PERCENT = 60;
+
+var CFG = {
+  old: {
+    1:{file:'hsk1-data.js',v:'HSK1_LESSONS',label:'HSK1',total:10,n:30,min:25,name:'HSK1 (المنهج القديم)'},
+    2:{file:'hsk2-data.js',v:'HSK2_LESSONS',label:'HSK2',total:10,n:40,min:35,name:'HSK2 (المنهج القديم)'},
+    3:{file:'hsk3-data.js',v:'HSK3_LESSONS',label:'HSK3',total:10,n:50,min:45,name:'HSK3 (المنهج القديم)'},
+    4:{file:'hsk4-data.js',v:'HSK4_LESSONS',label:'HSK4',total:10,n:60,min:55,name:'HSK4 (المنهج القديم)'},
+    5:{file:'hsk5-data.js',v:'HSK5_LESSONS',label:'HSK5',total:125,n:60,min:55,name:'HSK5 (المنهج القديم)'}
+  },
+  'new': {
+    1:{file:'hsk30-level1-data.js',v:'HSK30_LEVEL1_LESSONS',label:'HSK30_1',total:21,n:30,min:25,name:'HSK 3.0 — المستوى 1'},
+    2:{file:'hsk30-level2-data.js',v:'HSK30_LEVEL2_LESSONS',label:'HSK30_2',total:14,n:40,min:35,name:'HSK 3.0 — المستوى 2'},
+    3:{file:'hsk30-level3-data.js',v:'HSK30_LEVEL3_LESSONS',label:'HSK30_3',total:32,n:50,min:45,name:'HSK 3.0 — المستوى 3'},
+    4:{file:'hsk30-level4-data.js',v:'HSK30_LEVEL4_LESSONS',label:'HSK30_4',total:50,n:60,min:55,name:'HSK 3.0 — المستوى 4'}
+  }
+};
+
+var qs = new URLSearchParams(location.search);
+var CUR = qs.get('c') === 'old' ? 'old' : 'new';
+var LV = parseInt(qs.get('level') || '1', 10);
+var cfg = (CFG[CUR] || {})[LV];
+var screenEl = document.getElementById('screen');
+
+/* ============ صوت: ملف مسجّل ثم نطق الجهاز ============ */
+var zhVoice = null;
+function loadZhVoice(){
+  if (!('speechSynthesis' in window)) return;
+  var v = window.speechSynthesis.getVoices();
+  zhVoice = v.find(function(x){return x.lang==='zh-CN';}) || v.find(function(x){return x.lang && x.lang.indexOf('zh')===0;}) || null;
+}
+if ('speechSynthesis' in window){ loadZhVoice(); window.speechSynthesis.onvoiceschanged = loadZhVoice; }
+function speakChinese(text){
+  if (window.AppInventor && typeof window.AppInventor.setWebViewString === 'function'){
+    window.AppInventor.setWebViewString('SPEAK_ZH::' + text); return;
+  }
+  if (!('speechSynthesis' in window) || !zhVoice) return;
+  var u = new SpeechSynthesisUtterance(text);
+  u.voice = zhVoice; u.lang = 'zh-CN'; u.rate = 0.8;
+  window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+}
+function playWord(audioPath, text){
+  if (!audioPath){ speakChinese(text); return; }
+  var a = new Audio(audioPath), done = false;
+  a.addEventListener('error', function(){ if(!done){ done = true; speakChinese(text); } });
+  a.play().catch(function(){ if(!done){ done = true; speakChinese(text); } });
+}
+
+/* ============ تجهيز الكلمات ============ */
+function firstPart(s){ return String(s || '').split(' / ')[0]; }
+function normWord(w, lessonId, idx, levelNum){
+  if (w.hanzi !== undefined){
+    return { h:w.hanzi, py:w.pinyin, ar:w.meaning_ar,
+             exh:w.example?w.example.hanzi:'', exp:w.example?w.example.pinyin:'', exa:w.example?w.example.meaning_ar:'',
+             audio:w.audio || '' };
+  }
+  return { h:w.char, py:w.pinyin, ar:w.ar, exh:w.ex_zh||'', exp:w.ex_py||'', exa:w.ex_ar||'',
+           audio:'audio/hsk'+levelNum+'/l'+lessonId+'-'+idx+'.wav' };
+}
+function collectWords(lessons){
+  var out = [];
+  lessons.forEach(function(l){
+    l.words.forEach(function(w, i){ out.push(normWord(w, l.id, i+1, LV)); });
+  });
+  return out.filter(function(w){ return w.h && w.py && w.ar; });
+}
+
+/* ============ توليد الأسئلة (دوال خالصة) ============ */
+/*GEN_START*/
+function shuffle(a){ a = a.slice(); for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function take(arr, n){ return shuffle(arr).slice(0, n); }
+function uniq(arr){ var s={}, o=[]; arr.forEach(function(x){ if(!s[x]){ s[x]=1; o.push(x); } }); return o; }
+
+function makeChoices(correct, pool, k){
+  var d = shuffle(uniq(pool.filter(function(x){ return x && x !== correct; }))).slice(0, k-1);
+  if (d.length < 1) return null;
+  var opts = shuffle(d.concat([correct]));
+  return { options: opts, correct: opts.indexOf(correct) };
+}
+
+function genExam(words, N){
+  var pool = words;
+  var withSent = pool.filter(function(w){ return w.exh && w.exa && w.exh.length >= 2; });
+  var withCloze = pool.filter(function(w){ var h = firstPart(w.h); return w.exh && w.exh.indexOf(h) >= 0 && w.exh.length > h.length; });
+  var plan = [
+    ['listenWord', 0.18], ['listenSent', 0.17], ['meaning', 0.18], ['cloze', 0.22], ['tf', 0.10]
+  ];
+  var counts = {}, used = 0;
+  plan.forEach(function(p){ counts[p[0]] = Math.round(N * p[1]); used += counts[p[0]]; });
+  counts.pinyin = Math.max(0, N - used);
+
+  var qs = [];
+  function add(q){ if (q) qs.push(q); }
+  var seenKey = {};
+  function pickWords(src, n){
+    var fresh = shuffle(src).filter(function(w){ return !seenKey[w.h]; }).slice(0, n);
+    fresh.forEach(function(w){ seenKey[w.h] = 1; });
+    if (fresh.length < n){ fresh = fresh.concat(take(src, n - fresh.length)); }
+    return fresh;
+  }
+
+  /* 1) الاستماع: كلمة -> حرف */
+  pickWords(pool, counts.listenWord).forEach(function(w){
+    var c = makeChoices(firstPart(w.h), pool.map(function(x){ return firstPart(x.h); }), 4); if(!c) return;
+    add({ sec:0, type:'listenWord', play:{ audio:w.audio, text:firstPart(w.h) }, prompt:'استمع ثم اختر الكلمة الصحيحة',
+          options:c.options, correct:c.correct, zh:true, explain: w.h+' ('+w.py+') — '+w.ar });
+  });
+  /* 2) الاستماع: جملة -> معنى */
+  pickWords(withSent.length >= 4 ? withSent : pool, counts.listenSent).forEach(function(w){
+    if (!w.exh || !w.exa) return;
+    var c = makeChoices(w.exa, withSent.map(function(x){ return x.exa; }), 4); if(!c) return;
+    add({ sec:0, type:'listenSent', play:{ audio:'', text:w.exh }, prompt:'استمع ثم اختر المعنى الصحيح للجملة',
+          options:c.options, correct:c.correct, zh:false, explain: w.exh+' ('+w.exp+') — '+w.exa });
+  });
+  /* 3) القراءة: معنى الكلمة */
+  pickWords(pool, counts.meaning).forEach(function(w){
+    var c = makeChoices(w.ar, pool.map(function(x){ return x.ar; }), 4); if(!c) return;
+    add({ sec:1, type:'meaning', big:firstPart(w.h), sub:w.py, prompt:'ما معنى هذه الكلمة؟',
+          options:c.options, correct:c.correct, zh:false, explain: w.h+' ('+w.py+') — '+w.ar });
+  });
+  /* 4) القراءة: أكمل الجملة */
+  pickWords(withCloze, counts.cloze).forEach(function(w){
+    var h = firstPart(w.h);
+    var blank = w.exh.split(h).join('＿＿');
+    var dpool = pool.filter(function(x){ var xh = firstPart(x.h); return xh !== h && Math.abs(xh.length - h.length) <= 1 && w.exh.indexOf(xh) < 0; }).map(function(x){ return firstPart(x.h); });
+    var c = makeChoices(h, dpool.length >= 3 ? dpool : pool.map(function(x){ return firstPart(x.h); }), 4); if(!c) return;
+    add({ sec:1, type:'cloze', sentence:blank, hint:w.exa, prompt:'اختر الكلمة المناسبة لإكمال الجملة',
+          options:c.options, correct:c.correct, zh:true, explain: w.exh+' ('+w.exp+') — '+w.exa });
+  });
+  /* 5) القراءة: صحيح / خطأ */
+  pickWords(withSent.length >= 4 ? withSent : pool, counts.tf).forEach(function(w){
+    if (!w.exh || !w.exa) return;
+    var isTrue = Math.random() < 0.5;
+    var other = take(withSent.filter(function(x){ return x.exa !== w.exa; }), 1)[0];
+    if (!isTrue && !other) isTrue = true;
+    var shown = isTrue ? w.exa : other.exa;
+    add({ sec:1, type:'tf', sentence:w.exh, hint:shown, prompt:'هل الترجمة العربية صحيحة لهذه الجملة؟',
+          options:['صحيح','خطأ'], correct:isTrue?0:1, zh:false, explain: w.exh+' ('+w.exp+') — '+w.exa });
+  });
+  /* 6) الكتابة: البينيين الصحيح */
+  pickWords(pool, counts.pinyin).forEach(function(w){
+    var h = firstPart(w.h);
+    var cand = pool.filter(function(x){ return x.py !== w.py && Math.abs(firstPart(x.h).length - h.length) <= 1; }).map(function(x){ return x.py; });
+    var c = makeChoices(w.py, cand.length >= 3 ? cand : pool.map(function(x){ return x.py; }), 4); if(!c) return;
+    add({ sec:2, type:'pinyin', big:h, prompt:'اختر البينيين الصحيح', options:c.options, correct:c.correct, zh:false, explain: w.h+' ('+w.py+') — '+w.ar });
+  });
+
+  /* ترتيب: الاستماع ثم القراءة ثم الكتابة (مع خلط داخل كل قسم) */
+  var out = [];
+  for (var s=0; s<3; s++){ out = out.concat(shuffle(qs.filter(function(q){ return q.sec === s; }))); }
+  return out;
+}
+/*GEN_END*/
+
+/* ============ نتائج محفوظة ============ */
+var RES_KEY = 'taallim_exam_results_v1';
+function loadResults(){ try { return JSON.parse(localStorage.getItem(RES_KEY) || '{}'); } catch(e){ return {}; } }
+function saveResult(key, pct, n){
+  try {
+    var all = loadResults(), prev = all[key] || {};
+    all[key] = { best: Math.max(prev.best || 0, pct), last: pct, passed: !!(prev.passed || pct >= PASS_PERCENT), count: n, date: new Date().toISOString() };
+    localStorage.setItem(RES_KEY, JSON.stringify(all));
+  } catch(e){}
+}
+
+/* ============ الواجهة ============ */
+var SEC_NAMES = ['الاستماع','القراءة','الكتابة (البينيين)'];
+var exam = [], idx = 0, answers = [], startAt = 0, tick = null, WORDS = [];
+
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function fmtTime(ms){ var s = Math.floor(ms/1000), m = Math.floor(s/60); s = s%60; return (m<10?'0':'')+m+':'+(s<10?'0':'')+s; }
+
+function showIntro(){
+  var state = TaallimProgress.loadProgress();
+  var done = (state.lastCompletedByLevel && state.lastCompletedByLevel[cfg.label]) || 0;
+  var results = loadResults()[CUR+'-'+LV];
+  var locked = REQUIRE_COMPLETION && done < cfg.total;
+  var counts = [0,0,0];
+  var tmp = genExam(WORDS, cfg.n); tmp.forEach(function(q){ counts[q.sec]++; });
+  var html = '<div class="card intro"><h1>امتحان '+esc(cfg.name)+'</h1>'+
+    '<p>امتحان من '+cfg.n+' سؤالًا على غرار اختبار HSK: استماع وقراءة وكتابة. تتغيّر الأسئلة في كل مرة. النجاح من '+PASS_PERCENT+'% فما فوق.</p>'+
+    '<ul class="secs">'+SEC_NAMES.map(function(n,i){ return '<li><span>'+n+'</span><span>'+counts[i]+' سؤالًا</span></li>'; }).join('')+
+    '<li><span>الوقت المقترح</span><span>'+cfg.min+' دقيقة</span></li></ul>';
+  if (results) html += '<p class="center">أفضل نتيجة لك: <b>'+results.best+'%</b>'+(results.passed?' ✅':'')+'</p>';
+  if (locked){
+    html += '<p class="center" style="color:var(--seal-dark);font-weight:800;">🔒 أنهِ دروس المستوى أولًا ('+done+'/'+cfg.total+')</p>'+
+      '<button class="btn primary" disabled>ابدأ الامتحان</button>'+
+      '<button class="btn link" id="forceStart">ابدأ على أي حال (للتدريب)</button>';
+  } else {
+    html += '<button class="btn primary" id="startBtn">ابدأ الامتحان</button>';
+  }
+  html += '</div>';
+  screenEl.innerHTML = html;
+  var s = document.getElementById('startBtn'), f = document.getElementById('forceStart');
+  if (s) s.onclick = startExam; if (f) f.onclick = startExam;
+}
+
+function startExam(){
+  exam = genExam(WORDS, cfg.n); idx = 0; answers = new Array(exam.length).fill(-1);
+  startAt = Date.now();
+  if (tick) clearInterval(tick);
+  tick = setInterval(function(){ document.getElementById('timer').textContent = '⏱ ' + fmtTime(Date.now() - startAt); }, 1000);
+  showQuestion();
+}
+
+function showQuestion(){
+  var q = exam[idx], total = exam.length;
+  var h = '<div class="bar"><i style="width:'+Math.round(idx/total*100)+'%"></i></div>'+
+          '<div class="meta"><span>السؤال '+(idx+1)+' من '+total+'</span><span>'+SEC_NAMES[q.sec]+'</span></div>'+
+          '<div class="card"><span class="sec-tag">'+SEC_NAMES[q.sec]+'</span><div class="prompt">'+esc(q.prompt)+'</div>';
+  if (q.play) h += '<button class="play" id="playBtn" aria-label="تشغيل الصوت">🔊</button>';
+  if (q.big) h += '<div class="big zh">'+esc(q.big)+'</div>'+(q.sub?'<div class="hint">'+esc(q.sub)+'</div>':'');
+  if (q.sentence) h += '<div class="sent zh">'+esc(q.sentence)+'</div>'+(q.hint?'<div class="hint">'+esc(q.hint)+'</div>':'');
+  h += '<div class="opts">'+q.options.map(function(o,i){ return '<button class="opt'+(q.zh?' zhopt':'')+(answers[idx]===i?' sel':'')+'" data-i="'+i+'">'+esc(o)+'</button>'; }).join('')+'</div></div>'+
+       '<button class="btn primary" id="nextBtn" style="margin-top:14px" '+(answers[idx]<0?'disabled':'')+'>'+(idx===total-1?'إنهاء الامتحان':'التالي')+'</button>';
+  screenEl.innerHTML = h;
+  var pb = document.getElementById('playBtn');
+  if (pb){
+    var play = function(){ if (q.play.audio) playWord(q.play.audio, q.play.text); else speakChinese(q.play.text); };
+    pb.onclick = play; setTimeout(play, 350);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.opt'), function(b){
+    b.onclick = function(){
+      answers[idx] = parseInt(b.getAttribute('data-i'), 10);
+      Array.prototype.forEach.call(document.querySelectorAll('.opt'), function(x){ x.classList.remove('sel'); });
+      b.classList.add('sel'); document.getElementById('nextBtn').disabled = false;
+    };
+  });
+  document.getElementById('nextBtn').onclick = function(){ if (idx === total-1) finish(); else { idx++; showQuestion(); window.scrollTo(0,0); } };
+}
+
+function finish(){
+  if (tick) clearInterval(tick);
+  var total = exam.length, right = 0, bySec = [[0,0],[0,0],[0,0]], wrong = [];
+  exam.forEach(function(q,i){
+    bySec[q.sec][1]++;
+    if (answers[i] === q.correct){ right++; bySec[q.sec][0]++; } else wrong.push({ q:q, a:answers[i] });
+  });
+  var pct = Math.round(right/total*100), pass = pct >= PASS_PERCENT;
+  saveResult(CUR+'-'+LV, pct, total);
+  var h = '<div class="card"><div class="res-score '+(pass?'pass':'fail')+'"><div class="num">'+pct+'%</div>'+
+    '<div class="verdict">'+(pass?'🎉 نجحت! أحسنت':'لم تصل بعد إلى حدّ النجاح')+'</div>'+
+    '<div class="hint">'+right+' إجابة صحيحة من '+total+' — الوقت: '+fmtTime(Date.now()-startAt)+'</div></div>'+
+    '<ul class="rows">'+SEC_NAMES.map(function(n,i){ return bySec[i][1] ? '<li><span>'+n+'</span><span>'+bySec[i][0]+' / '+bySec[i][1]+'</span></li>' : ''; }).join('')+'</ul>';
+  if (wrong.length){
+    h += '<h2 style="margin:6px 0">راجع أخطاءك</h2>';
+    wrong.forEach(function(w){
+      var q = w.q;
+      h += '<div class="wrong"><div class="'+(q.zh?'zh':'')+'">'+esc(q.sentence || q.big || q.prompt)+'</div>'+
+           '<div>إجابتك: <b>'+(w.a>=0?esc(q.options[w.a]):'—')+'</b></div>'+
+           '<div>الصحيح: <span class="ok">'+esc(q.options[q.correct])+'</span></div>'+
+           '<div style="color:var(--text-dim)">'+esc(q.explain)+'</div></div>';
+    });
+  }
+  h += '<button class="btn primary" id="again">أعد الامتحان (أسئلة جديدة)</button><a class="btn ghost" href="exams.html">العودة للامتحانات</a></div>';
+  screenEl.innerHTML = h; window.scrollTo(0,0);
+  document.getElementById('again').onclick = startExam;
+}
+
+/* ============ تحميل البيانات ثم البدء ============ */
+function boot(){
+  if (!cfg){
+    screenEl.innerHTML = '<div class="card center"><h2>هذا الامتحان غير متاح بعد</h2><p class="hint">سيُضاف عند اكتمال دروس هذا المستوى.</p><a class="btn ghost" href="exams.html">العودة للامتحانات</a></div>';
+    return;
+  }
+  if (TaallimPremium.isLevelLocked(cfg.label)){ TaallimPremium.showPaywall({ backHref:'exams.html' }); return; }
+  var sc = document.createElement('script');
+  sc.src = cfg.file;
+  sc.onload = function(){
+    var lessons = null;
+    try { lessons = new Function('return ' + cfg.v)(); } catch(e) { lessons = null; }
+    if (!lessons || !lessons.length){ screenEl.innerHTML = '<div class="card center"><p>تعذّر تحميل بيانات المستوى.</p></div>'; return; }
+    WORDS = collectWords(lessons);
+    if (WORDS.length < 12){ screenEl.innerHTML = '<div class="card center"><p>عدد كلمات المستوى قليل لإنشاء امتحان.</p></div>'; return; }
+    showIntro();
+  };
+  sc.onerror = function(){ screenEl.innerHTML = '<div class="card center"><p>ملف بيانات المستوى غير موجود: '+esc(cfg.file)+'</p></div>'; };
+  document.body.appendChild(sc);
+}
+boot();
+</script>
+</body>
+</html>
