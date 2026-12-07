@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>HSK 3.0 — المستويات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#FBF6EA; --ink-2:#FFFFFF; --paper:#241F16;
+    --seal:#B23A2E; --gold:#A8792B; --teal:#1F7A8C;
+    --text-soft:#5C5240; --text-dim:#7A7260;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+  body{
+    background:var(--ink); color:var(--paper); font-family:'Tajawal',sans-serif;
+    max-width:480px; margin:0 auto; min-height:100vh;
+    padding:calc(18px + env(safe-area-inset-top,0px)) 20px calc(30px + env(safe-area-inset-bottom,0px));
+  }
+  a{ text-decoration:none; color:inherit; }
+  .back{ display:inline-block; color:var(--text-soft); font-size:0.85rem; font-weight:700; margin-bottom:18px; }
+  .eyebrow{ color:var(--teal); font-size:0.8rem; font-weight:800; margin-bottom:6px; }
+  h1{ font-family:'Amiri',serif; font-size:1.5rem; margin-bottom:6px; }
+  .sub{ color:var(--text-soft); font-size:0.88rem; line-height:1.8; margin-bottom:22px; }
+  .lvl{
+    display:flex; align-items:center; gap:14px; background:var(--ink-2);
+    border:2px solid rgba(31,122,140,0.35); border-radius:20px; padding:16px 16px; margin-bottom:14px;
+    box-shadow:0 10px 24px rgba(36,31,22,0.07);
+  }
+  .lvl .num{
+    width:54px; height:54px; border-radius:50%; background:var(--teal); color:#fff; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; font-family:'Noto Serif SC',serif; font-size:1.5rem; font-weight:700;
+  }
+  .lvl .info{ flex:1; }
+  .lvl b{ display:block; font-size:1rem; }
+  .lvl span{ display:block; font-size:0.78rem; color:var(--text-dim); line-height:1.7; margin-top:2px; }
+  .tag{ font-size:0.72rem; font-weight:800; padding:3px 10px; border-radius:999px; white-space:nowrap; }
+  .tag.free{ background:#E3F2E8; color:#2F6F5E; }
+  .tag.paid{ background:#FFF1D6; color:#8A5E10; }
+  .lvl:active{ transform:scale(.985); }
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">→ الرئيسية</a>
+<div class="eyebrow">المنهج الجديد</div>
+<h1>HSK 3.0 — اختر المستوى</h1>
+<p class="sub">المنهج الرسمي المحدَّث. لكل مستوى دروسه واختباراته، ويُحفظ تقدّمك فيه بشكل مستقل.</p>
+
+<a class="lvl" href="hsk30-path.html">
+  <div class="num">1</div>
+  <div class="info">
+    <b>المستوى 1</b>
+    <span id="l1Sub">300 كلمة في 21 درسًا</span>
+  </div>
+  <div class="tag free">مجاني</div>
+</a>
+
+<a class="lvl" id="lvl2" href="hsk30-l2-path.html" data-premium-level="HSK30_2" style="display:none;">
+  <div class="num">2</div>
+  <div class="info">
+    <b>المستوى 2</b>
+    <span id="l2Sub">198 كلمة في 14 درسًا</span>
+  </div>
+  <div class="tag paid" id="l2Tag">الباقة الكاملة</div>
+</a>
+
+<a class="lvl" id="lvl3" href="hsk30-l3-path.html" data-premium-level="HSK30_3" style="display:none;">
+  <div class="num">3</div>
+  <div class="info">
+    <b>المستوى 3</b>
+    <span id="l3Sub">493 كلمة في 32 درسًا</span>
+  </div>
+  <div class="tag paid" id="l3Tag">الباقة الكاملة</div>
+</a>
+
+<a class="lvl" id="lvl4" href="hsk30-l4-path.html" data-premium-level="HSK30_4" style="display:none;">
+  <div class="num">4</div>
+  <div class="info">
+    <b>المستوى 4</b>
+    <span id="l4Sub">990 كلمة في 50 درسًا</span>
+  </div>
+  <div class="tag paid" id="l4Tag">الباقة الكاملة</div>
+</a>
+
+<div class="lvl" id="lvl5" style="display:none; opacity:.6;">
+  <div class="num">5</div>
+  <div class="info">
+    <b>المستوى 5</b>
+    <span>قريبًا</span>
+  </div>
+  <div class="tag paid">الباقة الكاملة</div>
+</div>
+
+<script src="progress.js"></script>
+<script src="premium.js"></script>
+<script>
+  const state = TaallimProgress.loadProgress();
+  const d1 = state.lastCompletedByLevel['HSK30_1'] || 0;
+  const d2 = state.lastCompletedByLevel['HSK30_2'] || 0;
+  const d3 = state.lastCompletedByLevel['HSK30_3'] || 0;
+  const d4 = state.lastCompletedByLevel['HSK30_4'] || 0;
+  if (d1 > 0) document.getElementById('l1Sub').textContent = `أنهيت ${d1} من 21 درسًا`;
+  if (d2 > 0) document.getElementById('l2Sub').textContent = `أنهيت ${d2} من 14 درسًا`;
+  if (d3 > 0) document.getElementById('l3Sub').textContent = `أنهيت ${d3} من 32 درسًا`;
+  if (d4 > 0) document.getElementById('l4Sub').textContent = `أنهيت ${d4} من 50 درسًا`;
+
+  /* المستوى 2 بيظهر بس لما الباقة تتفعّل (أو لو المستخدم مشتري) */
+  if (TaallimPremium.enabled || TaallimPremium.isPremium()) {
+    document.getElementById('lvl2').style.display = 'flex';
+    document.getElementById('lvl3').style.display = 'flex';
+    document.getElementById('lvl4').style.display = 'flex';
+    document.getElementById('lvl5').style.display = 'flex';
+    if (TaallimPremium.isPremium()) {
+      const t = document.getElementById('l2Tag');
+      t.textContent = 'مفتوح'; t.className = 'tag free';
+      const t3 = document.getElementById('l3Tag'); t3.textContent = 'مفتوح'; t3.className = 'tag free';
+      const t4 = document.getElementById('l4Tag'); t4.textContent = 'مفتوح'; t4.className = 'tag free';
+    }
+  }
+  window.addEventListener('premiumchange', () => location.reload());
+</script>
+</body>
+</html>

@@ -198,8 +198,13 @@
 <script src="hsk2-data.js"></script>
 <script src="hsk3-data.js"></script>
 <script src="hsk4-data.js"></script>
+<script src="hsk5-data.js"></script>
 <script src="hsk30-level1-data.js"></script>
+<script src="hsk30-level2-data.js"></script>
+<script src="hsk30-level3-data.js"></script>
+<script src="hsk30-level4-data.js"></script>
 <script src="progress.js"></script>
+<script src="premium.js"></script>
 <script>
   /* ---- read level + lesson number from URL: lesson.html?level=1&l=3 ---- */
   const params = new URLSearchParams(window.location.search);
@@ -210,7 +215,11 @@
     2: { data: typeof HSK2_LESSONS !== 'undefined' ? HSK2_LESSONS : [], label: 'HSK2', hub: 'hsk2-path.html' },
     3: { data: typeof HSK3_LESSONS !== 'undefined' ? HSK3_LESSONS : [], label: 'HSK3', hub: 'hsk3-path.html' },
     4: { data: typeof HSK4_LESSONS !== 'undefined' ? HSK4_LESSONS : [], label: 'HSK4', hub: 'hsk4-path.html' },
-    30: { data: typeof HSK30_LEVEL1_LESSONS !== 'undefined' ? HSK30_LEVEL1_LESSONS : [], label: 'HSK30_1', title: 'HSK 3.0 — المستوى 1', hub: 'hsk30-path.html' }
+    5: { data: typeof HSK5_LESSONS !== 'undefined' ? HSK5_LESSONS : [], label: 'HSK5', hub: 'hsk5.html' },
+    30: { data: typeof HSK30_LEVEL1_LESSONS !== 'undefined' ? HSK30_LEVEL1_LESSONS : [], label: 'HSK30_1', title: 'HSK 3.0 — المستوى 1', hub: 'hsk30-path.html' },
+    31: { data: typeof HSK30_LEVEL2_LESSONS !== 'undefined' ? HSK30_LEVEL2_LESSONS : [], label: 'HSK30_2', title: 'HSK 3.0 — المستوى 2', hub: 'hsk30-l2-path.html' },
+    32: { data: typeof HSK30_LEVEL3_LESSONS !== 'undefined' ? HSK30_LEVEL3_LESSONS : [], label: 'HSK30_3', title: 'HSK 3.0 — المستوى 3', hub: 'hsk30-l3-path.html' },
+    33: { data: typeof HSK30_LEVEL4_LESSONS !== 'undefined' ? HSK30_LEVEL4_LESSONS : [], label: 'HSK30_4', title: 'HSK 3.0 — المستوى 4', hub: 'hsk30-l4-path.html' }
   };
   const levelInfo = LEVEL_MAP[level] || LEVEL_MAP[1];
   const LESSONS = levelInfo.data;
@@ -255,7 +264,11 @@
     setTimeout(() => toast.classList.remove('show'), 2600);
   }
 
-  if (!lesson) {
+  if (TaallimPremium.isLevelLocked(levelLabel)) {
+    /* مستوى جوه الباقة الكاملة والمستخدم مش مشترك */
+    document.getElementById('lessonTitle').textContent = 'المستوى ده في الباقة الكاملة';
+    TaallimPremium.showPaywall({ backHref: 'index.html' });
+  } else if (!lesson) {
     document.getElementById('lessonTitle').textContent = 'الدرس مش موجود';
   } else {
     document.title = `الدرس ${lesson.id}: ${lesson.title} — ${levelTitle} — تعلّم الصيني`;

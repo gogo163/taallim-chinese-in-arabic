@@ -123,7 +123,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="back-link" href="index.html">→ الرئيسية</a>
+    <a class="back-link" href="hsk30-levels.html">→ مستويات HSK 3.0</a>
     <div class="stat-bar">
       <div class="stat streak">🔥 <span id="streakVal">0</span></div>
       <div class="stat points">⭐ <span id="pointsVal">0</span></div>
@@ -135,7 +135,7 @@
   <div class="wrap">
     <div class="eyebrow">المنهج الجديد — المستوى الأول</div>
     <h1>HSK 3.0 — المستوى 1</h1>
-    <p>300 كلمة أساسية من القائمة الرسمية الجديدة في 21 درس، من التحية لحد الأدوات النحوية.</p>
+    <p>300 كلمة أساسية من القائمة الرسمية الجديدة في 21 درسًا، من التحيات إلى الأدوات النحوية.</p>
   </div>
 </section>
 
@@ -154,9 +154,11 @@
 
 <script src="hsk30-level1-data.js"></script>
 <script src="progress.js"></script>
+<script src="premium.js"></script>
 <script>
 const LEVEL = "HSK30_1";
 const TOTAL = HSK30_LEVEL1_LESSONS.length;
+if (TaallimPremium.isLevelLocked(LEVEL)) { TaallimPremium.showPaywall({ backHref: "index.html" }); }
 
 function renderPath() {
   const container = document.getElementById('pathContainer');
