@@ -7,6 +7,7 @@
      activatePremium()          بعد ما الشراء يتأكد (أو عند فتح التطبيق لو المستخدم مشتري)
      deactivatePremium()        لو الشراء اتلغى أو اتسترد
      setPremiumPrice('99 ج.م')  السعر زي ما جوجل بلاي بيرجعه
+     setPurchase('TOKEN','PRODUCT_ID')  إثبات الشراء (Purchase Token) عشان الـWorker يسلّم البيانات
 
    الصفحة -> كودولار (عن طريق WebViewString):
      'BUY_PREMIUM'              المستخدم دوس "افتح الباقة"
@@ -16,6 +17,10 @@
   /* مفتاح التشغيل الرئيسي: false = الباقة مقفولة ومخفية وكل حاجة شغالة زي ما هي.
      غيّره لـ true بس لما المستويات الجديدة تكون جاهزة والشراء متجرّب على جوجل بلاي. */
   var ENABLED = false;
+
+  /* عنوان الـWorker اللي بيسلّم بيانات المستويات المدفوعة (بدون / في الآخر).
+     فاضي = البيانات بتتحمّل مباشرة من نفس الموقع (GitHub) — للتجربة قبل تجهيز الـWorker. */
+  var GATE_URL = '';
 
   var KEY = 'taallim_premium_v1';
   var PRICE_KEY = 'taallim_premium_price';
@@ -96,7 +101,7 @@
         '<p class="tp-sub">شراء لمرة واحدة يفتح لك كل ما يلي:</p>' +
         '<ul>' +
           '<li><span class="tp-ic">📘</span><span>مستوى HSK5 (المنهج القديم)<small>125 درسًا و1255 كلمة</small></span></li>' +
-          '<li><span class="tp-ic">🆕</span><span>مستويات HSK 3.0 من 2 إلى 5<small>المستويات 2 و3 و4 متاحة الآن، والمستوى 5 يُضاف قريبًا ضمن نفس الباقة</small></span></li>' +
+          '<li><span class="tp-ic">🆕</span><span>مستويات HSK 3.0 من 2 إلى 5<small>دروس المستوى 5 تُضاف تباعًا حتى تكتمل</small></span></li>' +
           '<li><span class="tp-ic">✅</span><span>ما هو مجاني الآن يبقى مجانيًا<small>HSK1 إلى HSK4 (المنهج القديم) والمستوى الأول من HSK 3.0</small></span></li>' +
         '</ul>' +
         (price ? '<div class="tp-price" id="tp-price">' + price + '</div>' : '<div class="tp-price" id="tp-price" style="display:none"></div>') +
@@ -143,14 +148,49 @@
     }
   }, true);
 
+  /* ---------------- بيانات المستويات المدفوعة عن طريق الـWorker ---------------- */
+  var PURCHASE_KEY = 'taallim_purchase_v1';
+  var DEVKEY_KEY = 'taallim_dev_key';
+  function setPurchase(token, productId){
+    try { localStorage.setItem(PURCHASE_KEY, JSON.stringify({ t:String(token), p:String(productId || '') })); } catch (e) {}
+  }
+  function getPurchase(){
+    try { return JSON.parse(localStorage.getItem(PURCHASE_KEY) || 'null'); } catch (e) { return null; }
+  }
+  /* تحميل متزامن: الصفحات القديمة بتكمل زي ما هي. بترجّع true لو اتحمّلت البيانات. */
+  function requirePaid(file){
+    var url = GATE_URL ? GATE_URL.replace(/\/$/, '') + '/data/' + file : file;
+    try {
+      var x = new XMLHttpRequest();
+      x.open('GET', url, false);
+      if (GATE_URL){
+        var pu = getPurchase(), dk = null;
+        try { dk = localStorage.getItem(DEVKEY_KEY); } catch (e) {}
+        if (pu){ x.setRequestHeader('X-Purchase-Token', pu.t); x.setRequestHeader('X-Product-Id', pu.p); }
+        if (dk) x.setRequestHeader('X-Dev-Key', dk);
+      }
+      x.send(null);
+      if (x.status >= 200 && x.status < 300 && x.responseText){
+        var s = document.createElement('script');
+        s.text = x.responseText;
+        document.head.appendChild(s);
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
   /* ---------------- واجهة عامة + نداءات كودولار ---------------- */
   window.TaallimPremium = {
     enabled: ENABLED,
     isPremium: isPremium,
     isLevelLocked: isLevelLocked,
     showPaywall: showPaywall,
-    setPremium: setPremium
+    setPremium: setPremium,
+    requirePaid: requirePaid,
+    setPurchase: setPurchase
   };
+  window.setPurchase = setPurchase;   /* كودولار: javascript:setPurchase('TOKEN','PRODUCT_ID') بعد الشراء */
   window.activatePremium = function () { setPremium(true); };
   window.deactivatePremium = function () { setPremium(false); };
   window.setPremiumPrice = function (text) {

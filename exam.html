@@ -336,16 +336,22 @@ function boot(){
     return;
   }
   if (TaallimPremium.isLevelLocked(cfg.label)){ TaallimPremium.showPaywall({ backHref:'exams.html' }); return; }
-  var sc = document.createElement('script');
-  sc.src = cfg.file;
-  sc.onload = function(){
+  function afterLoad(){
     var lessons = null;
     try { lessons = new Function('return ' + cfg.v)(); } catch(e) { lessons = null; }
     if (!lessons || !lessons.length){ screenEl.innerHTML = '<div class="card center"><p>تعذّر تحميل بيانات المستوى.</p></div>'; return; }
     WORDS = collectWords(lessons);
     if (WORDS.length < 12){ screenEl.innerHTML = '<div class="card center"><p>عدد كلمات المستوى قليل لإنشاء امتحان.</p></div>'; return; }
     showIntro();
-  };
+  }
+  if (/^hsk30-level[2-5]-data\.js$/.test(cfg.file)){        /* بيانات مدفوعة: عن طريق الـWorker */
+    TaallimPremium.requirePaid(cfg.file);
+    afterLoad();
+    return;
+  }
+  var sc = document.createElement('script');
+  sc.src = cfg.file;
+  sc.onload = afterLoad;
   sc.onerror = function(){ screenEl.innerHTML = '<div class="card center"><p>ملف بيانات المستوى غير موجود: '+esc(cfg.file)+'</p></div>'; };
   document.body.appendChild(sc);
 }

@@ -200,11 +200,13 @@
 <script src="hsk4-data.js"></script>
 <script src="hsk5-data.js"></script>
 <script src="hsk30-level1-data.js"></script>
-<script src="hsk30-level2-data.js"></script>
-<script src="hsk30-level3-data.js"></script>
-<script src="hsk30-level4-data.js"></script>
 <script src="progress.js"></script>
 <script src="premium.js"></script>
+<script>
+(function(){var lv=parseInt(new URLSearchParams(location.search).get('level')||'1',10);
+var f={31:'hsk30-level2-data.js',32:'hsk30-level3-data.js',33:'hsk30-level4-data.js',34:'hsk30-level5-data.js'}[lv];
+if (f) TaallimPremium.requirePaid(f);})();
+</script>
 <script>
   /* ---- read level + lesson number from URL: lesson.html?level=1&l=3 ---- */
   const params = new URLSearchParams(window.location.search);
@@ -219,7 +221,8 @@
     30: { data: typeof HSK30_LEVEL1_LESSONS !== 'undefined' ? HSK30_LEVEL1_LESSONS : [], label: 'HSK30_1', title: 'HSK 3.0 — المستوى 1', hub: 'hsk30-path.html' },
     31: { data: typeof HSK30_LEVEL2_LESSONS !== 'undefined' ? HSK30_LEVEL2_LESSONS : [], label: 'HSK30_2', title: 'HSK 3.0 — المستوى 2', hub: 'hsk30-l2-path.html' },
     32: { data: typeof HSK30_LEVEL3_LESSONS !== 'undefined' ? HSK30_LEVEL3_LESSONS : [], label: 'HSK30_3', title: 'HSK 3.0 — المستوى 3', hub: 'hsk30-l3-path.html' },
-    33: { data: typeof HSK30_LEVEL4_LESSONS !== 'undefined' ? HSK30_LEVEL4_LESSONS : [], label: 'HSK30_4', title: 'HSK 3.0 — المستوى 4', hub: 'hsk30-l4-path.html' }
+    33: { data: typeof HSK30_LEVEL4_LESSONS !== 'undefined' ? HSK30_LEVEL4_LESSONS : [], label: 'HSK30_4', title: 'HSK 3.0 — المستوى 4', hub: 'hsk30-l4-path.html' },
+    34: { data: typeof HSK30_LEVEL5_LESSONS !== 'undefined' ? HSK30_LEVEL5_LESSONS : [], label: 'HSK30_5', title: 'HSK 3.0 — المستوى 5', hub: 'hsk30-l5-path.html' }
   };
   const levelInfo = LEVEL_MAP[level] || LEVEL_MAP[1];
   const LESSONS = levelInfo.data;
