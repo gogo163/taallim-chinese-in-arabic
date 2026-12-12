@@ -344,7 +344,7 @@ function boot(){
     if (WORDS.length < 12){ screenEl.innerHTML = '<div class="card center"><p>عدد كلمات المستوى قليل لإنشاء امتحان.</p></div>'; return; }
     showIntro();
   }
-  if (/^hsk30-level[2-5]-data\.js$/.test(cfg.file)){        /* بيانات مدفوعة: عن طريق الـWorker */
+  if (/^(hsk30-level[2-5]-data|hsk5-data)\.js$/.test(cfg.file)){        /* بيانات مدفوعة: عن طريق الـWorker */
     TaallimPremium.requirePaid(cfg.file);
     afterLoad();
     return;

@@ -74,6 +74,21 @@
   .curr-card span{ font-size:0.74rem; color:var(--text-dim); line-height:1.6; }
   .curr-card.new{ border-color:#1F7A8C; background:#EAF4F6; }
   .curr-card.new .cz{ color:#1F7A8C; }
+  .exam-banner{
+    display:flex; align-items:center; gap:10px; margin:10px 0 4px; padding:12px 14px;
+    background:#EAF0EE; border:2px solid var(--jade); border-radius:16px; color:var(--paper);
+    font-weight:800; font-size:0.9rem;
+  }
+  .exam-banner .eb-ic{ font-size:1.3rem; }
+  .exam-banner small{ display:block; font-weight:400; font-size:0.74rem; color:var(--text-soft); }
+  .premium-banner{
+    display:flex; align-items:center; gap:10px; margin:12px 0 4px; padding:12px 14px;
+    background:linear-gradient(135deg,#FFF4DA,#F7E3B5); border:2px solid var(--gold); border-radius:16px;
+    font-weight:800; font-size:0.9rem; color:var(--paper); cursor:pointer;
+  }
+  .premium-banner .pb-ic{ font-size:1.3rem; }
+  .premium-banner small{ display:block; font-weight:400; font-size:0.74rem; color:var(--text-soft); }
+  .premium-banner.on{ background:#EAF4EC; border-color:#2F6F5E; cursor:default; }
   .path-section{ padding:20px 0 10px; position:relative; }
   .path-title{ text-align:center; font-size:0.95rem; font-weight:800; color:var(--text-soft); margin-bottom:26px; }
 
@@ -120,6 +135,7 @@
   .node-btn.hsk2{ background:var(--seal-dark); }
   .node-btn.hsk3{ background:#8B5E34; }
   .node-btn.hsk4{ background:#4A5D8C; }
+  .node-btn.hsk5{ background:#B23A6E; }
   .node-btn.writing{ background:#6B4E9E; }
   .node-btn.travel{ background:#2F6F5E; }
   .node-btn.factory{ background:#7A5A2E; }
@@ -262,14 +278,24 @@
     <a class="curr-card" id="oldCurrCard" href="#oldPath">
       <div class="cz">旧</div>
       <b>المنهج القديم<br>HSK 2.0</b>
-      <span>المستويات من 1 لـ 4، وكمّل من حيث وقفت.</span>
+      <span>المستويات من 1 إلى 4. أكمل من حيث توقفت.</span>
     </a>
-    <a class="curr-card new" href="hsk30-path.html">
+    <a class="curr-card new" href="hsk30-levels.html">
       <div class="cz">新</div>
       <b>المنهج الجديد<br>HSK 3.0</b>
       <span id="hsk30Sub">المستوى الأول مجاني</span>
     </a>
   </div>
+
+  <a class="exam-banner" href="exams.html">
+    <span class="eb-ic">📝</span>
+    <span>امتحانات المستويات<small>اختبر نفسك بعد إنهاء كل مستوى</small></span>
+  </a>
+
+  <a class="premium-banner" id="premiumBanner" href="#">
+    <span class="pb-ic" id="premiumBannerIc">🔓</span>
+    <span><span id="premiumBannerText">افتح الباقة الكاملة</span><small id="premiumBannerSub">HSK5 وكل مستويات HSK 3.0 من المستوى 2</small></span>
+  </a>
 
   <div class="path-section" id="oldPath">
     <div class="path-title">مسار التعلّم</div>
@@ -326,6 +352,16 @@
             <div class="node-badge" id="hsk4Badge">0/10</div>
           </div>
           <div class="node-label">مستوى HSK4</div>
+        </a>
+      </div>
+
+      <div class="path-node" id="hsk5NodeWrap">
+        <a href="hsk5.html" id="hsk5Node" data-premium-level="HSK5" style="text-align:center;">
+          <div class="node-btn hsk5">
+            <div class="node-icon">精</div>
+            <div class="node-badge" id="hsk5Badge">0/125</div>
+          </div>
+          <div class="node-label">مستوى HSK5</div>
         </a>
       </div>
 
@@ -417,6 +453,11 @@
 <script src="hsk3-data.js"></script>
 <script src="hsk4-data.js"></script>
 <script src="progress.js"></script>
+<script src="premium.js"></script>
+<script>
+  /* داتا HSK5 مدفوعة: بتتحمّل بس للمشترك (من الـWorker لو GATE_URL مضبوط). غير المشترك مش محتاجها لأن العقدة مقفولة */
+  if (window.TaallimPremium && TaallimPremium.isPremium()) TaallimPremium.requirePaid('hsk5-data.js');
+</script>
 <script>
   const state = TaallimProgress.loadProgress();
 
@@ -431,12 +472,38 @@
   document.getElementById('hsk2Badge').textContent = `${hsk2Done}/10`;
   document.getElementById('hsk3Badge').textContent = `${hsk3Done}/10`;
   document.getElementById('hsk4Badge').textContent = `${hsk4Done}/10`;
+
+  /* ---- HSK5: بيظهر بس لما الباقة تتفعّل (أو لو المستخدم مشتري). قبل كده بنشيل العقدة من الصفحة ---- */
+  const hsk5Visible = !!(TaallimPremium.enabled || TaallimPremium.isPremium());
+  if (!hsk5Visible) { const n5 = document.getElementById('hsk5NodeWrap'); if (n5) n5.remove(); }
+  const hsk5Done = state.lastCompletedByLevel['HSK5'] || 0;
+  const hsk5Total = (typeof HSK5_LESSONS !== 'undefined') ? HSK5_LESSONS.length : 125;
+  if (hsk5Visible) document.getElementById('hsk5Badge').textContent = `${hsk5Done}/${hsk5Total}`;
   const hsk30Done = state.lastCompletedByLevel['HSK30_1'] || 0;
-  if (hsk30Done > 0) document.getElementById('hsk30Sub').textContent = `خلّصت ${hsk30Done} من 21 درس`;
+  if (hsk30Done > 0) document.getElementById('hsk30Sub').textContent = `أنهيت ${hsk30Done} من 21 درسًا`;
   document.getElementById('oldCurrCard').addEventListener('click', function(e){
     e.preventDefault();
     document.getElementById('oldPath').scrollIntoView({ behavior:'smooth', block:'start' });
   });
+
+  /* ---- بانر الباقة الكاملة ---- */
+  function renderPremiumBanner(){
+    var b = document.getElementById('premiumBanner');
+    if (!b) return;
+    if (!TaallimPremium.enabled && !TaallimPremium.isPremium()) { b.style.display = 'none'; return; }
+    b.style.display = '';
+    var on = TaallimPremium.isPremium();
+    b.classList.toggle('on', on);
+    document.getElementById('premiumBannerIc').textContent = on ? '✅' : '🔓';
+    document.getElementById('premiumBannerText').textContent = on ? 'الباقة الكاملة مفعّلة' : 'افتح الباقة الكاملة';
+    document.getElementById('premiumBannerSub').textContent = on ? 'جميع المستويات مفتوحة' : 'HSK5 ومستويات HSK 3.0 من 2 إلى 5';
+  }
+  document.getElementById('premiumBanner').addEventListener('click', function(e){
+    e.preventDefault();
+    if (!TaallimPremium.isPremium()) TaallimPremium.showPaywall();
+  });
+  window.addEventListener('premiumchange', renderPremiumBanner);
+  renderPremiumBanner();
 
   /* ---- تفعيل عقدة تجربة النطق (كودولار بينادي enableSpeech بعد تحميل الصفحة) ---- */
   function showSpeechNode(){
@@ -482,10 +549,16 @@
   if (hsk3Done < 10) {
     lockLevelNode('hsk4Node', 'hsk4NodeWrap', 'HSK3', 10, '🔒 لازم تخلّص مستوى HSK3 كامل (10/10) الأول');
   }
+  if (hsk5Visible && hsk4Done < 10) {
+    lockLevelNode('hsk5Node', 'hsk5NodeWrap', 'HSK4', 10, '🔒 لازم تخلّص مستوى HSK4 كامل (10/10) الأول');
+  }
 
   /* ---- تحديد أنسب نقطة استمرار ---- */
   let continueHref, continueIcon, continueTitle, continueSub;
-  if (hsk4Done > 0 && hsk4Done < 10) {
+  if (hsk5Visible && hsk5Done > 0 && hsk5Done < hsk5Total) {
+    continueHref = `lesson.html?level=5&l=${hsk5Done + 1}`;
+    continueIcon = '精'; continueTitle = `استمر من HSK5 — درس ${hsk5Done + 1}`; continueSub = 'مستوى HSK5';
+  } else if (hsk4Done > 0 && hsk4Done < 10) {
     continueHref = `lesson.html?level=4&l=${hsk4Done + 1}`;
     continueIcon = '越'; continueTitle = `استمر من HSK4 — درس ${hsk4Done + 1}`; continueSub = 'مستوى HSK4';
   } else if (hsk3Done > 0 && hsk3Done < 10) {
@@ -497,6 +570,9 @@
   } else if (hsk1Done > 0 && hsk1Done < 10) {
     continueHref = `lesson.html?level=1&l=${hsk1Done + 1}`;
     continueIcon = '路'; continueTitle = `استمر من HSK1 — درس ${hsk1Done + 1}`; continueSub = 'مستوى HSK1';
+  } else if (hsk5Visible && hsk4Done >= 10 && hsk5Done === 0) {
+    continueHref = `hsk5.html`;
+    continueIcon = '精'; continueTitle = 'جاهز لمستوى HSK5؟'; continueSub = 'خلصت HSK4 كامل';
   } else if (hsk3Done >= 10 && hsk4Done === 0) {
     continueHref = `hsk4-path.html`;
     continueIcon = '越'; continueTitle = 'جاهز لمستوى HSK4؟'; continueSub = 'خلصت HSK3 كامل';
@@ -506,7 +582,7 @@
   } else if (hsk1Done >= 10 && hsk2Done === 0) {
     continueHref = `hsk2-path.html`;
     continueIcon = '进'; continueTitle = 'جاهز لمستوى HSK2؟'; continueSub = 'خلصت HSK1 كامل';
-  } else if (hsk1Done >= 10 && hsk2Done >= 10 && hsk3Done >= 10 && hsk4Done >= 10) {
+  } else if (hsk1Done >= 10 && hsk2Done >= 10 && hsk3Done >= 10 && hsk4Done >= 10 && (!hsk5Visible || hsk5Done >= hsk5Total)) {
     continueHref = `writing.html`;
     continueIcon = '写'; continueTitle = 'خلصت كل المستويات! 🎉'; continueSub = 'جرب تدريب الكتابة';
   } else {
@@ -518,7 +594,7 @@
   document.getElementById('continueSub').textContent = continueSub;
   document.getElementById('continueBtn').href = continueHref;
 
-  if (state.streak.current === 0 && hsk1Done === 0 && hsk2Done === 0 && hsk3Done === 0 && hsk4Done === 0) {
+  if (state.streak.current === 0 && hsk1Done === 0 && hsk2Done === 0 && hsk3Done === 0 && hsk4Done === 0 && hsk5Done === 0) {
     document.getElementById('greetTitle').textContent = 'ابدأ رحلتك في تعلّم الصيني';
   }
 
@@ -567,6 +643,8 @@
   const hsk3Words = (typeof HSK3_LESSONS !== 'undefined') ? wordsForLevel('HSK3', HSK3_LESSONS) : [];
   const hsk4Words = (typeof HSK4_LESSONS !== 'undefined') ? wordsForLevel('HSK4', HSK4_LESSONS) : [];
   const hsk4Due = TaallimProgress.getDueWords(hsk4Words).length;
+  const hsk5Words = (hsk5Visible && typeof HSK5_LESSONS !== 'undefined') ? wordsForLevel('HSK5', HSK5_LESSONS) : [];
+  const hsk5Due = TaallimProgress.getDueWords(hsk5Words).length;
   const hsk3Due = TaallimProgress.getDueWords(hsk3Words).length;
   const hsk2Due = TaallimProgress.getDueWords(hsk2Words).length;
   const hsk1Due = TaallimProgress.getDueWords(hsk1Words).length;
@@ -591,7 +669,8 @@
   const allHsk2 = (typeof HSK2_LESSONS !== 'undefined') ? allWordsInLevel(2, HSK2_LESSONS) : [];
   const allHsk3 = (typeof HSK3_LESSONS !== 'undefined') ? allWordsInLevel(3, HSK3_LESSONS) : [];
   const allHsk4 = (typeof HSK4_LESSONS !== 'undefined') ? allWordsInLevel(4, HSK4_LESSONS) : [];
-  const allWordsPool = [...allHsk1, ...allHsk2, ...allHsk3, ...allHsk4].filter(w => w.char && w.pinyin);
+  const allHsk5 = (hsk5Visible && typeof HSK5_LESSONS !== 'undefined') ? allWordsInLevel(5, HSK5_LESSONS) : [];
+  const allWordsPool = [...allHsk1, ...allHsk2, ...allHsk3, ...allHsk4, ...allHsk5].filter(w => w.char && w.pinyin);
 
   if (allWordsPool.length > 0) {
     const idx = dayOfYear() % allWordsPool.length;
@@ -620,7 +699,9 @@
 
   /* ---- تحديد وجهة تاب المراجعة (أنسب مستوى فيه كلمات مستحقة) ---- */
   const reviewTab = document.getElementById('tabReview');
-  if (hsk4Due > 0) {
+  if (hsk5Due > 0) {
+    reviewTab.href = 'review.html?level=5';
+  } else if (hsk4Due > 0) {
     reviewTab.href = 'review.html?level=4';
   } else if (hsk3Due > 0) {
     reviewTab.href = 'review.html?level=3';
@@ -629,9 +710,9 @@
   } else if (hsk1Due > 0) {
     reviewTab.href = 'review.html?level=1';
   } else {
-    reviewTab.href = hsk4Words.length > 0 ? 'review.html?level=4' : (hsk3Words.length > 0 ? 'review.html?level=3' : (hsk2Words.length > 0 ? 'review.html?level=2' : 'review.html?level=1'));
+    reviewTab.href = hsk5Words.length > 0 ? 'review.html?level=5' : hsk4Words.length > 0 ? 'review.html?level=4' : (hsk3Words.length > 0 ? 'review.html?level=3' : (hsk2Words.length > 0 ? 'review.html?level=2' : 'review.html?level=1'));
   }
-  if (hsk1Due + hsk2Due + hsk3Due + hsk4Due > 0) {
+  if (hsk1Due + hsk2Due + hsk3Due + hsk4Due + hsk5Due > 0) {
     document.getElementById('reviewDot').style.display = 'block';
   }
 

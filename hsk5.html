@@ -152,11 +152,24 @@
 
 <footer>تعلّم 中文 — مستوى HSK5</footer>
 
-<script src="hsk5-data.js"></script>
 <script src="progress.js"></script>
+<script src="premium.js"></script>
+<script>
+/* HSK5 جزء من الباقة الكاملة: لو مقفول بنعرض شاشة الشراء، وإلا بنحمّل الداتا (من الـWorker لو GATE_URL مضبوط) */
+var PAYWALL_SHOWN = false;
+if (window.TaallimPremium && TaallimPremium.isLevelLocked('HSK5')) {
+  PAYWALL_SHOWN = true;
+  TaallimPremium.showPaywall({ backHref: 'index.html' });
+} else if (window.TaallimPremium) {
+  TaallimPremium.requirePaid('hsk5-data.js');
+} else {
+  document.write('<script src="hsk5-data.js"><\/script>');
+}
+</script>
 <script>
 const LEVEL = "HSK5";
-const TOTAL = HSK5_LESSONS.length;
+const DATA_OK = (typeof HSK5_LESSONS !== 'undefined');
+const TOTAL = DATA_OK ? HSK5_LESSONS.length : 0;
 
 function renderPath() {
   const container = document.getElementById('pathContainer');
@@ -214,9 +227,17 @@ function renderContinueBox() {
   document.getElementById('continueBtn').href = `lesson.html?level=5&l=${nextId}`;
 }
 
-renderStats();
-renderContinueBox();
-renderPath();
+if (DATA_OK) {
+  renderStats();
+  renderContinueBox();
+  renderPath();
+} else {
+  document.getElementById('continueBox').style.display = 'none';
+  if (!PAYWALL_SHOWN) {
+    document.getElementById('pathContainer').innerHTML =
+      '<p style="text-align:center;margin:40px 0;font-weight:700">تعذّر تحميل المستوى، تأكد من الاتصال بالإنترنت أو من الشراء وحاول مرة أخرى</p>';
+  }
+}
 </script>
 
 </body>

@@ -198,13 +198,12 @@
 <script src="hsk2-data.js"></script>
 <script src="hsk3-data.js"></script>
 <script src="hsk4-data.js"></script>
-<script src="hsk5-data.js"></script>
 <script src="hsk30-level1-data.js"></script>
 <script src="progress.js"></script>
 <script src="premium.js"></script>
 <script>
 (function(){var lv=parseInt(new URLSearchParams(location.search).get('level')||'1',10);
-var f={31:'hsk30-level2-data.js',32:'hsk30-level3-data.js',33:'hsk30-level4-data.js',34:'hsk30-level5-data.js'}[lv];
+var f={5:'hsk5-data.js',31:'hsk30-level2-data.js',32:'hsk30-level3-data.js',33:'hsk30-level4-data.js',34:'hsk30-level5-data.js'}[lv];
 if (f) TaallimPremium.requirePaid(f);})();
 </script>
 <script>

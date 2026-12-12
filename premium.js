@@ -20,7 +20,9 @@
 
   /* عنوان الـWorker اللي بيسلّم بيانات المستويات المدفوعة (بدون / في الآخر).
      فاضي = البيانات بتتحمّل مباشرة من نفس الموقع (GitHub) — للتجربة قبل تجهيز الـWorker. */
-  var GATE_URL = '';
+  var GATE_URL = 'https://taallim-gate.gsayed95.workers.dev';
+  /* نفس قيمة APP_KEY اللي حاطّها كـSecret في الـWorker (فاضي = مش بيتبعت) */
+  var APP_KEY = '';
 
   var KEY = 'taallim_premium_v1';
   var PRICE_KEY = 'taallim_premium_price';
@@ -168,6 +170,7 @@
         try { dk = localStorage.getItem(DEVKEY_KEY); } catch (e) {}
         if (pu){ x.setRequestHeader('X-Purchase-Token', pu.t); x.setRequestHeader('X-Product-Id', pu.p); }
         if (dk) x.setRequestHeader('X-Dev-Key', dk);
+        if (APP_KEY) x.setRequestHeader('X-App-Key', APP_KEY);
       }
       x.send(null);
       if (x.status >= 200 && x.status < 300 && x.responseText){
