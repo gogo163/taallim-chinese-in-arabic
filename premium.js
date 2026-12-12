@@ -33,8 +33,14 @@
     return /^HSK30_[2-5]$/.test(label);   /* المستويات 2 إلى 5 فقط. المستويات 6-9 لاحقًا بحزمة منفصلة */
   }
 
+  /* معاينة المطوّر: لو مفتاح التجربة محفوظ على الجهاز، الباقة بتظهر كأنها مفعّلة (للشاشة بس).
+     البيانات لسه بيرفضها الـWorker لو المفتاح غلط، فمفيش حماية بتتأثر. */
+  function devPreview() {
+    try { return !!localStorage.getItem('taallim_dev_key'); } catch (e) { return false; }
+  }
+
   function isPremium() {
-    try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; }
+    try { return devPreview() || localStorage.getItem(KEY) === '1'; } catch (e) { return false; }
   }
 
   function setPremium(on) {
@@ -185,7 +191,7 @@
 
   /* ---------------- واجهة عامة + نداءات كودولار ---------------- */
   window.TaallimPremium = {
-    enabled: ENABLED,
+    get enabled() { return ENABLED || devPreview(); },
     isPremium: isPremium,
     isLevelLocked: isLevelLocked,
     showPaywall: showPaywall,
