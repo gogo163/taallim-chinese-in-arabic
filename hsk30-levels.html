@@ -84,14 +84,14 @@
   <div class="tag paid" id="l4Tag">الباقة الكاملة</div>
 </a>
 
-<div class="lvl" id="lvl5" style="display:none; opacity:.6;">
+<a class="lvl" id="lvl5" href="hsk30-l5-path.html" data-premium-level="HSK30_5" style="display:none;">
   <div class="num">5</div>
   <div class="info">
     <b>المستوى 5</b>
-    <span>قريبًا</span>
+    <span id="l5Sub">الجزء الأول: 640 كلمة في 32 درسًا</span>
   </div>
-  <div class="tag paid">الباقة الكاملة</div>
-</div>
+  <div class="tag paid" id="l5Tag">الباقة الكاملة</div>
+</a>
 
 <script src="progress.js"></script>
 <script src="premium.js"></script>
@@ -101,9 +101,11 @@
   const d2 = state.lastCompletedByLevel['HSK30_2'] || 0;
   const d3 = state.lastCompletedByLevel['HSK30_3'] || 0;
   const d4 = state.lastCompletedByLevel['HSK30_4'] || 0;
+  const d5 = state.lastCompletedByLevel['HSK30_5'] || 0;
   if (d1 > 0) document.getElementById('l1Sub').textContent = `أنهيت ${d1} من 21 درسًا`;
   if (d2 > 0) document.getElementById('l2Sub').textContent = `أنهيت ${d2} من 14 درسًا`;
   if (d3 > 0) document.getElementById('l3Sub').textContent = `أنهيت ${d3} من 32 درسًا`;
+  if (d5 > 0) document.getElementById('l5Sub').textContent = `أنهيت ${d5} من 32 درسًا`;
   if (d4 > 0) document.getElementById('l4Sub').textContent = `أنهيت ${d4} من 50 درسًا`;
 
   /* المستوى 2 بيظهر بس لما الباقة تتفعّل (أو لو المستخدم مشتري) */
@@ -117,6 +119,7 @@
       t.textContent = 'مفتوح'; t.className = 'tag free';
       const t3 = document.getElementById('l3Tag'); t3.textContent = 'مفتوح'; t3.className = 'tag free';
       const t4 = document.getElementById('l4Tag'); t4.textContent = 'مفتوح'; t4.className = 'tag free';
+      const t5 = document.getElementById('l5Tag'); t5.textContent = 'مفتوح'; t5.className = 'tag free';
     }
   }
   window.addEventListener('premiumchange', () => location.reload());
