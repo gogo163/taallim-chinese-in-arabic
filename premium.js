@@ -24,6 +24,18 @@
   /* نفس قيمة APP_KEY اللي حاطّها كـSecret في الـWorker (فاضي = مش بيتبعت) */
   var APP_KEY = '';
 
+  /* الدفع بيشتغل بس جوه نسخ التطبيق اللي فيها الشراء: كودولار بيفتح الموقع بـ ?billing=1
+     (أو بينادي setBillingSupported()). كده نسخ التطبيق القديمة ما بتشوفش شاشة شراء ماينفعش تدفع منها. */
+  var BILLING_KEY = 'taallim_billing_ok';
+  function billingOk(){
+    try {
+      if (new URLSearchParams(location.search).get('billing') === '1') localStorage.setItem(BILLING_KEY, '1');
+      return localStorage.getItem(BILLING_KEY) === '1';
+    } catch (e) { return false; }
+  }
+  function paymentsOn(){ return ENABLED && billingOk(); }
+  window.setBillingSupported = function(){ try { localStorage.setItem(BILLING_KEY, '1'); } catch (e) {} };
+
   var KEY = 'taallim_premium_v1';
   var PRICE_KEY = 'taallim_premium_price';
 
@@ -33,14 +45,8 @@
     return /^HSK30_[2-5]$/.test(label);   /* المستويات 2 إلى 5 فقط. المستويات 6-9 لاحقًا بحزمة منفصلة */
   }
 
-  /* معاينة المطوّر: لو مفتاح التجربة محفوظ على الجهاز، الباقة بتظهر كأنها مفعّلة (للشاشة بس).
-     البيانات لسه بيرفضها الـWorker لو المفتاح غلط، فمفيش حماية بتتأثر. */
-  function devPreview() {
-    try { return !!localStorage.getItem('taallim_dev_key'); } catch (e) { return false; }
-  }
-
   function isPremium() {
-    try { return devPreview() || localStorage.getItem(KEY) === '1'; } catch (e) { return false; }
+    try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; }
   }
 
   function setPremium(on) {
@@ -52,7 +58,7 @@
   }
 
   function isLevelLocked(label) {
-    return ENABLED && isPremiumLevel(label) && !isPremium();
+    return paymentsOn() && isPremiumLevel(label) && !isPremium();
   }
 
   function getPrice() {
@@ -191,7 +197,7 @@
 
   /* ---------------- واجهة عامة + نداءات كودولار ---------------- */
   window.TaallimPremium = {
-    get enabled() { return ENABLED || devPreview(); },
+    get enabled(){ return paymentsOn(); },
     isPremium: isPremium,
     isLevelLocked: isLevelLocked,
     showPaywall: showPaywall,
