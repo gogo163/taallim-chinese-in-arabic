@@ -24,6 +24,18 @@
   /* نفس قيمة APP_KEY اللي حاطّها كـSecret في الـWorker (فاضي = مش بيتبعت) */
   var APP_KEY = '';
 
+  /* الدفع بيشتغل بس جوه نسخ التطبيق اللي فيها الشراء: كودولار بيفتح الموقع بـ ?billing=1
+     (أو بينادي setBillingSupported()). كده نسخ التطبيق القديمة ما بتشوفش شاشة شراء ماينفعش تدفع منها. */
+  var BILLING_KEY = 'taallim_billing_ok';
+  function billingOk(){
+    try {
+      if (new URLSearchParams(location.search).get('billing') === '1') localStorage.setItem(BILLING_KEY, '1');
+      return localStorage.getItem(BILLING_KEY) === '1';
+    } catch (e) { return false; }
+  }
+  function paymentsOn(){ return ENABLED && billingOk(); }
+  window.setBillingSupported = function(){ try { localStorage.setItem(BILLING_KEY, '1'); } catch (e) {} };
+
   var KEY = 'taallim_premium_v1';
   var PRICE_KEY = 'taallim_premium_price';
 
@@ -33,42 +45,8 @@
     return /^HSK30_[2-5]$/.test(label);   /* المستويات 2 إلى 5 فقط. المستويات 6-9 لاحقًا بحزمة منفصلة */
   }
 
-  /* معاينة المطوّر: لو مفتاح التجربة محفوظ على الجهاز، الباقة بتظهر كأنها مفعّلة (للشاشة بس).
-     البيانات لسه بيرفضها الـWorker لو المفتاح غلط، فمفيش حماية بتتأثر. */
-  function devPreview() {
-    try { return !!localStorage.getItem('taallim_dev_key'); } catch (e) { return false; }
-  }
-
-  /* وضع تجربة الباقة على جهازك أنتِ بس: بيشغّل الباقة (شاشة الشراء والأقفال) من غير ما ENABLED يتغيّر للناس.
-     بيتفعّل/يتقفل بـ7 ضغطات سريعة على الركن العلوي الأيسر من الشاشة (مربع 80×80). المستخدم العادي مش هيحس بحاجة. */
-  var PREVIEW_KEY = 'taallim_preview';
-  function previewOn() {
-    try { return localStorage.getItem(PREVIEW_KEY) === '1'; } catch (e) { return false; }
-  }
-  function enabledNow() { return ENABLED || previewOn(); }
-
-  (function previewGesture() {
-    var taps = 0, timer = null;
-    document.addEventListener('click', function (e) {
-      if (e.clientX > 80 || e.clientY > 80) { taps = 0; return; }
-      taps++;
-      clearTimeout(timer);
-      timer = setTimeout(function () { taps = 0; }, 5000);
-      if (taps >= 7) {
-        taps = 0;
-        var on = !previewOn();
-        try { if (on) localStorage.setItem(PREVIEW_KEY, '1'); else localStorage.removeItem(PREVIEW_KEY); } catch (x) {}
-        var d = document.createElement('div');
-        d.textContent = on ? 'وضع تجربة الباقة: شغّال' : 'وضع تجربة الباقة: مقفول';
-        d.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:8px;z-index:99999;font:14px Tahoma,Arial,sans-serif';
-        document.body.appendChild(d);
-        setTimeout(function () { location.reload(); }, 1200);
-      }
-    }, true);
-  })();
-
   function isPremium() {
-    try { return devPreview() || localStorage.getItem(KEY) === '1'; } catch (e) { return false; }
+    try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; }
   }
 
   function setPremium(on) {
@@ -80,7 +58,7 @@
   }
 
   function isLevelLocked(label) {
-    return enabledNow() && isPremiumLevel(label) && !isPremium();
+    return paymentsOn() && isPremiumLevel(label) && !isPremium();
   }
 
   function getPrice() {
@@ -219,7 +197,7 @@
 
   /* ---------------- واجهة عامة + نداءات كودولار ---------------- */
   window.TaallimPremium = {
-    get enabled() { return enabledNow() || devPreview(); },
+    get enabled(){ return paymentsOn(); },
     isPremium: isPremium,
     isLevelLocked: isLevelLocked,
     showPaywall: showPaywall,
