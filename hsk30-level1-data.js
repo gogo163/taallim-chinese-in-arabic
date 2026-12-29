@@ -1,6 +1,6 @@
 // HSK 3.0 - المستوى الأول (300 كلمة، 20 درس)
 // IDs بتبدأ بـ v3_ عشان ما تتخلطش مع المنهج القديم. الصوت: audio/hsk30/<الكلمة>.wav
-// grammar / practiceSentences / cultureCard فاضية لسه — هتتضاف بعدين.
+// grammar مضافة. practiceSentences / cultureCard فاضية لسه.
 
 const HSK30_LEVEL1_LESSONS = [
   {
@@ -23,7 +23,7 @@ const HSK30_LEVEL1_LESSONS = [
       {"id": "v3_w_0241", "hanzi": "谢谢", "pinyin": "xièxie", "meaning_ar": "شكرًا", "audio": "audio/hsk30/谢谢.wav", "example": {"hanzi": "谢谢你。", "pinyin": "xièxie nǐ", "meaning_ar": "شكرًا لك."}},
       {"id": "v3_w_0272", "hanzi": "再见", "pinyin": "zàijiàn", "meaning_ar": "إلى اللقاء", "audio": "audio/hsk30/再见.wav", "example": {"hanzi": "再见，明天见。", "pinyin": "zàijiàn, míngtiān jiàn", "meaning_ar": "إلى اللقاء، أراك غدًا."}}
     ],
-    grammar: null,
+    grammar: {"title_ar": "请 للطلب المهذب", "pattern": "请 + فعل", "explanation_ar": "ضع 请 قبل الفعل لتقول «من فضلك/تفضل».", "examples": [{"hanzi": "请问。", "pinyin": "qǐng wèn", "meaning_ar": "لو سمحت، أريد أن أسأل."}, {"hanzi": "请说。", "pinyin": "qǐng shuō", "meaning_ar": "تفضل تكلم."}]},
     practiceSentences: [],
     quiz: [
       {"id": "v3_q_011", "question_ar": "ما معنى 不客气؟", "vocabId": "v3_w_0014", "options": ["يلتقي / يرى", "حضرتك (للاحترام)", "لا شكر على واجب / عفوًا", "تفضّل / من فضلك"], "correctIndex": 2},
@@ -56,7 +56,7 @@ const HSK30_LEVEL1_LESSONS = [
       {"id": "v3_w_0221", "hanzi": "我", "pinyin": "wǒ", "meaning_ar": "أنا", "audio": "audio/hsk30/我.wav", "example": {"hanzi": "我是学生。", "pinyin": "wǒ shì xuésheng", "meaning_ar": "أنا طالب."}},
       {"id": "v3_w_0222", "hanzi": "我们", "pinyin": "wǒmen", "meaning_ar": "نحن", "audio": "audio/hsk30/我们.wav", "example": {"hanzi": "我们是朋友。", "pinyin": "wǒmen shì péngyou", "meaning_ar": "نحن أصدقاء."}}
     ],
-    grammar: null,
+    grammar: {"title_ar": "جملة التعريف بـ 是", "pattern": "فاعل + 是 + اسم", "explanation_ar": "是 تربط اسمين مثل «هو/يكون»، ونفيها 不是.", "examples": [{"hanzi": "我是学生。", "pinyin": "wǒ shì xuéshēng", "meaning_ar": "أنا طالب."}, {"hanzi": "他不是老师。", "pinyin": "tā bú shì lǎoshī", "meaning_ar": "هو ليس معلمًا."}]},
     practiceSentences: [],
     quiz: [
       {"id": "v3_q_021", "question_ar": "ما معنى 大家؟", "vocabId": "v3_w_0026", "options": ["يكون (فعل الكينونة)", "يُسمّى / اسمه", "أنت", "الجميع"], "correctIndex": 3},
@@ -88,7 +88,7 @@ const HSK30_LEVEL1_LESSONS = [
       {"id": "v3_w_0223", "hanzi": "五", "pinyin": "wǔ", "meaning_ar": "خمسة", "audio": "audio/hsk30/五.wav", "example": {"hanzi": "五个学生。", "pinyin": "wǔ ge xuésheng", "meaning_ar": "خمسة طلاب."}},
       {"id": "v3_w_0254", "hanzi": "一", "pinyin": "yī", "meaning_ar": "واحد", "audio": "audio/hsk30/一.wav", "example": {"hanzi": "一个人。", "pinyin": "yí ge rén", "meaning_ar": "شخص واحد."}}
     ],
-    grammar: null,
+    grammar: {"title_ar": "تركيب الأرقام", "pattern": "عشرات + 十 + آحاد", "explanation_ar": "二十三 تعني 23. ومع أداة العدّ نستخدم 两 بدل 二 للعدد اثنين.", "examples": [{"hanzi": "二十三", "pinyin": "èrshísān", "meaning_ar": "ثلاثة وعشرون"}, {"hanzi": "两个人", "pinyin": "liǎng ge rén", "meaning_ar": "شخصان"}]},
     practiceSentences: [],
     quiz: [
       {"id": "v3_q_031", "question_ar": "ما معنى 八؟", "vocabId": "v3_w_0002", "options": ["ثمانية", "صفر", "ستة", "مئة"], "correctIndex": 0},
@@ -121,7 +121,7 @@ const HSK30_LEVEL1_LESSONS = [
       {"id": "v3_w_0266", "hanzi": "有些", "pinyin": "yǒuxiē", "meaning_ar": "بعض / قليل", "audio": "audio/hsk30/有些.wav", "example": {"hanzi": "有些学生不喜欢读书。", "pinyin": "yǒuxiē xuésheng bù xǐhuan dúshū", "meaning_ar": "بعض الطلاب لا يحبّون الدراسة."}},
       {"id": "v3_w_0268", "hanzi": "元", "pinyin": "yuán", "meaning_ar": "يوان (عملة الصين)", "audio": "audio/hsk30/元.wav", "example": {"hanzi": "这个十元。", "pinyin": "zhège shí yuán", "meaning_ar": "هذا بعشرة يوان."}}
     ],
-    grammar: null,
+    grammar: {"title_ar": "أدوات العدّ", "pattern": "عدد + أداة عدّ + اسم", "explanation_ar": "لا يأتي العدد قبل الاسم مباشرة، بل تتوسطهما أداة عدّ مثل 个. وللسؤال عن السعر: 多少钱؟", "examples": [{"hanzi": "三个人", "pinyin": "sān ge rén", "meaning_ar": "ثلاثة أشخاص"}, {"hanzi": "这个多少钱？", "pinyin": "zhège duōshao qián", "meaning_ar": "بكم هذا؟"}]},
     practiceSentences: [],
     quiz: [
       {"id": "v3_q_041", "question_ar": "ما معنى 半؟", "vocabId": "v3_w_0007", "options": ["بعض", "نصف", "قليلًا (للأمر السلبي)", "كم (للأعداد الكبيرة)"], "correctIndex": 1},
@@ -153,7 +153,7 @@ const HSK30_LEVEL1_LESSONS = [
       {"id": "v3_w_0153", "hanzi": "女儿", "pinyin": "nǚ'ér", "meaning_ar": "ابنة", "audio": "audio/hsk30/女儿.wav", "example": {"hanzi": "她有两个女儿。", "pinyin": "tā yǒu liǎng ge nǚ'ér", "meaning_ar": "لديها ابنتان."}},
       {"id": "v3_w_0155", "hanzi": "女士", "pinyin": "nǚshì", "meaning_ar": "سيدة", "audio": "audio/hsk30/女士.wav", "example": {"hanzi": "这位女士是老师。", "pinyin": "zhè wèi nǚshì shì lǎoshī", "meaning_ar": "هذه السيدة معلّمة."}}
     ],
-    grammar: null,
+    grammar: {"title_ar": "الملكية مع الأقارب", "pattern": "ضمير + (的) + قريب", "explanation_ar": "مع الأقارب يمكن حذف 的. وأداة عدّ أفراد الأسرة 口.", "examples": [{"hanzi": "我妈妈", "pinyin": "wǒ māma", "meaning_ar": "أمي"}, {"hanzi": "我家有四口人。", "pinyin": "wǒ jiā yǒu sì kǒu rén", "meaning_ar": "في أسرتي أربعة أفراد."}]},
     practiceSentences: [],
     quiz: [
       {"id": "v3_q_051", "question_ar": "ما معنى 爸爸؟", "vocabId": "v3_w_0004", "options": ["أمي / ماما", "أخ أكبر", "أبي / بابا", "أخ أصغر"], "correctIndex": 2},
@@ -183,7 +183,7 @@ const HSK30_LEVEL1_LESSONS = [
       {"id": "v3_w_0258", "hanzi": "医生", "pinyin": "yīshēng", "meaning_ar": "طبيب", "audio": "audio/hsk30/医生.wav", "example": {"hanzi": "他是医生。", "pinyin": "tā shì yīshēng", "meaning_ar": "هو طبيب."}},
       {"id": "v3_w_0293", "hanzi": "中学生", "pinyin": "zhōngxuéshēng", "meaning_ar": "طالب في المرحلة الإعدادية أو الثانوية", "audio": "audio/hsk30/中学生.wav", "example": {"hanzi": "她是中学生。", "pinyin": "tā shì zhōngxuéshēng", "meaning_ar": "هي طالبة في المرحلة الإعدادية."}}
     ],
-    grammar: null,
+    grammar: {"title_ar": "أيضًا بـ 也", "pattern": "فاعل + 也 + فعل", "explanation_ar": "也 تأتي قبل الفعل دائمًا، لا في آخر الجملة.", "examples": [{"hanzi": "我也是学生。", "pinyin": "wǒ yě shì xuéshēng", "meaning_ar": "أنا أيضًا طالب."}, {"hanzi": "他也是医生。", "pinyin": "tā yě shì yīshēng", "meaning_ar": "هو أيضًا طبيب."}]},
     practiceSentences: [],
     quiz: [
       {"id": "v3_q_061", "question_ar": "ما معنى 大学生؟", "vocabId": "v3_w_0028", "options": ["طفل صغير (يا صغيري)", "شخص / إنسان", "زميل دراسة", "طالب جامعي"], "correctIndex": 3},
@@ -215,7 +215,7 @@ const HSK30_LEVEL1_LESSONS = [
       {"id": "v3_w_0269", "hanzi": "月", "pinyin": "yuè", "meaning_ar": "شهر", "audio": "audio/hsk30/月.wav", "example": {"hanzi": "这个月。", "pinyin": "zhège yuè", "meaning_ar": "هذا الشهر."}},
       {"id": "v3_w_0300", "hanzi": "昨天", "pinyin": "zuótiān", "meaning_ar": "أمس", "audio": "audio/hsk30/昨天.wav", "example": {"hanzi": "昨天很冷。", "pinyin": "zuótiān hěn lěng", "meaning_ar": "كان الجو شديد البرودة أمس."}}
     ],
-    grammar: null,
+    grammar: {"title_ar": "ترتيب التاريخ", "pattern": "年 → 月 → 号 → 星期", "explanation_ar": "التاريخ في الصينية من الأكبر إلى الأصغر.", "examples": [{"hanzi": "今天五月八号。", "pinyin": "jīntiān wǔyuè bā hào", "meaning_ar": "اليوم 8 مايو."}, {"hanzi": "明天星期一。", "pinyin": "míngtiān xīngqīyī", "meaning_ar": "غدًا الاثنين."}]},
     practiceSentences: [],
     quiz: [
       {"id": "v3_q_071", "question_ar": "ما معنى 号؟", "vocabId": "v3_w_0071", "options": ["تاريخ اليوم / رقم", "يوم (في التاريخ) / شمس", "سنة", "العام الماضي"], "correctIndex": 0},
@@ -248,7 +248,7 @@ const HSK30_LEVEL1_LESSONS = [
       {"id": "v3_w_0275", "hanzi": "早上", "pinyin": "zǎoshang", "meaning_ar": "الصباح", "audio": "audio/hsk30/早上.wav", "example": {"hanzi": "我早上喝牛奶。", "pinyin": "wǒ zǎoshang hē niúnǎi", "meaning_ar": "أشرب الحليب في الصباح."}},
       {"id": "v3_w_0291", "hanzi": "中午", "pinyin": "zhōngwǔ", "meaning_ar": "الظهر", "audio": "audio/hsk30/中午.wav", "example": {"hanzi": "中午吃饭。", "pinyin": "zhōngwǔ chī fàn", "meaning_ar": "نأكل وقت الظهر."}}
     ],
-    grammar: null,
+    grammar: {"title_ar": "موضع الوقت في الجملة", "pattern": "فاعل + وقت + فعل", "explanation_ar": "وقت حدوث الفعل يأتي قبل الفعل، ومن الأكبر إلى الأصغر.", "examples": [{"hanzi": "我晚上八点吃饭。", "pinyin": "wǒ wǎnshang bā diǎn chīfàn", "meaning_ar": "آكل الساعة الثامنة مساءً."}, {"hanzi": "他下午回家。", "pinyin": "tā xiàwǔ huí jiā", "meaning_ar": "يعود إلى البيت بعد الظهر."}]},
     practiceSentences: [],
     quiz: [
       {"id": "v3_q_081", "question_ar": "ما معنى 白天؟", "vocabId": "v3_w_0006", "options": ["متأخر / مساء", "النهار", "وقت / لحظة", "الصباح (قبل الظهر)"], "correctIndex": 1},
@@ -283,7 +283,7 @@ const HSK30_LEVEL1_LESSONS = [
       {"id": "v3_w_0297", "hanzi": "做", "pinyin": "zuò", "meaning_ar": "يفعل / يعمل", "audio": "audio/hsk30/做.wav", "example": {"hanzi": "做什么？", "pinyin": "zuò shénme", "meaning_ar": "ماذا تفعل؟"}},
       {"id": "v3_w_0299", "hanzi": "做饭", "pinyin": "zuòfàn", "meaning_ar": "يطبخ", "audio": "audio/hsk30/做饭.wav", "example": {"hanzi": "我妈妈做饭。", "pinyin": "wǒ māma zuòfàn", "meaning_ar": "أمي تطبخ."}}
     ],
-    grammar: null,
+    grammar: {"title_ar": "أريد بـ 要", "pattern": "要 + فعل / اسم", "explanation_ar": "要 تعبّر عن الرغبة أو النية.", "examples": [{"hanzi": "我要喝茶。", "pinyin": "wǒ yào hē chá", "meaning_ar": "أريد أن أشرب الشاي."}, {"hanzi": "我要一个包子。", "pinyin": "wǒ yào yí ge bāozi", "meaning_ar": "أريد فطيرة واحدة."}]},
     practiceSentences: [],
     quiz: [
       {"id": "v3_q_091", "question_ar": "ما معنى 包子؟", "vocabId": "v3_w_0008", "options": ["يأكل", "حليب", "باوزي (عجينة محشوّة تُطهى على البخار)", "خبز"], "correctIndex": 2},
@@ -315,7 +315,7 @@ const HSK30_LEVEL1_LESSONS = [
       {"id": "v3_w_0190", "hanzi": "书店", "pinyin": "shūdiàn", "meaning_ar": "مكتبة (لبيع الكتب)", "audio": "audio/hsk30/书店.wav", "example": {"hanzi": "我去书店买书。", "pinyin": "wǒ qù shūdiàn mǎi shū", "meaning_ar": "أذهب إلى المكتبة لأشتري كتابًا."}},
       {"id": "v3_w_0252", "hanzi": "要", "pinyin": "yào", "meaning_ar": "يريد / يجب", "audio": "audio/hsk30/要.wav", "example": {"hanzi": "我要走了。", "pinyin": "wǒ yào zǒu le", "meaning_ar": "يجب أن أذهب الآن."}}
     ],
-    grammar: null,
+    grammar: {"title_ar": "太…了 للمبالغة", "pattern": "太 + صفة + 了", "explanation_ar": "تعني «…جدًا / أكثر من اللازم».", "examples": [{"hanzi": "太贵了！", "pinyin": "tài guì le", "meaning_ar": "غالٍ جدًا!"}, {"hanzi": "太便宜了！", "pinyin": "tài piányi le", "meaning_ar": "رخيص جدًا!"}]},
     practiceSentences: [],
     quiz: [
       {"id": "v3_q_101", "question_ar": "ما معنى 杯子؟", "vocabId": "v3_w_0009", "options": ["رخيص", "يشتري", "يبيع", "كوب"], "correctIndex": 3},
@@ -342,7 +342,7 @@ const HSK30_LEVEL1_LESSONS = [
       {"id": "v3_w_0289", "hanzi": "中国", "pinyin": "Zhōngguó", "meaning_ar": "الصين", "audio": "audio/hsk30/中国.wav", "example": {"hanzi": "我去中国。", "pinyin": "wǒ qù Zhōngguó", "meaning_ar": "أذهب إلى الصين."}},
       {"id": "v3_w_0292", "hanzi": "中学", "pinyin": "zhōngxué", "meaning_ar": "مدرسة إعدادية / ثانوية", "audio": "audio/hsk30/中学.wav", "example": {"hanzi": "我妹妹上中学。", "pinyin": "wǒ mèimei shàng zhōngxué", "meaning_ar": "أختي الصغرى في المرحلة الإعدادية."}}
     ],
-    grammar: null,
+    grammar: {"title_ar": "المكان بـ 在", "pattern": "فاعل + 在 + مكان", "explanation_ar": "في إجابة «أين؟» تأتي 在 قبل المكان.", "examples": [{"hanzi": "我在学校。", "pinyin": "wǒ zài xuéxiào", "meaning_ar": "أنا في المدرسة."}, {"hanzi": "他在医院。", "pinyin": "tā zài yīyuàn", "meaning_ar": "هو في المستشفى."}]},
     practiceSentences: [],
     quiz: [
       {"id": "v3_q_111", "question_ar": "ما معنى 大学؟", "vocabId": "v3_w_0027", "options": ["جامعة", "مدرسة إعدادية / ثانوية", "شركة", "سينما"], "correctIndex": 0},
@@ -376,7 +376,7 @@ const HSK30_LEVEL1_LESSONS = [
       {"id": "v3_w_0283", "hanzi": "这儿", "pinyin": "zhèr", "meaning_ar": "هنا (بالمحكية)", "audio": "audio/hsk30/这儿.wav", "example": {"hanzi": "请坐这儿。", "pinyin": "qǐng zuò zhèr", "meaning_ar": "تفضّل بالجلوس هنا."}},
       {"id": "v3_w_0284", "hanzi": "这些", "pinyin": "zhèxiē", "meaning_ar": "هذه (للجمع)", "audio": "audio/hsk30/这些.wav", "example": {"hanzi": "这些是我的书。", "pinyin": "zhèxiē shì wǒ de shū", "meaning_ar": "هذه كتبي."}}
     ],
-    grammar: null,
+    grammar: {"title_ar": "هذا وذاك وأين", "pattern": "这/那/哪 + 个 ；哪儿", "explanation_ar": "这 للقريب و那 للبعيد و哪 للسؤال. كلمة السؤال تبقى مكان الإجابة.", "examples": [{"hanzi": "你在哪儿？", "pinyin": "nǐ zài nǎr", "meaning_ar": "أين أنت؟"}, {"hanzi": "那个很好。", "pinyin": "nàge hěn hǎo", "meaning_ar": "ذلك جيد جدًا."}]},
     practiceSentences: [],
     quiz: [
       {"id": "v3_q_121", "question_ar": "ما معنى 哪؟", "vocabId": "v3_w_0131", "options": ["هناك (بالمحكية)", "أيّ", "هذا", "هنا (هذه الناحية)"], "correctIndex": 1},
@@ -406,7 +406,7 @@ const HSK30_LEVEL1_LESSONS = [
       {"id": "v3_w_0226", "hanzi": "下", "pinyin": "xià", "meaning_ar": "تحت", "audio": "audio/hsk30/下.wav", "example": {"hanzi": "桌子下。", "pinyin": "zhuōzi xià", "meaning_ar": "تحت الطاولة."}},
       {"id": "v3_w_0271", "hanzi": "在", "pinyin": "zài", "meaning_ar": "يوجد في / في", "audio": "audio/hsk30/在.wav", "example": {"hanzi": "我在家。", "pinyin": "wǒ zài jiā", "meaning_ar": "أنا في البيت."}}
     ],
-    grammar: null,
+    grammar: {"title_ar": "ظروف المكان", "pattern": "اسم + 上/里/外/后", "explanation_ar": "كلمة الموقع تأتي بعد الاسم عكس العربية.", "examples": [{"hanzi": "桌子上", "pinyin": "zhuōzi shang", "meaning_ar": "على الطاولة"}, {"hanzi": "房间里", "pinyin": "fángjiān li", "meaning_ar": "داخل الغرفة"}]},
     practiceSentences: [],
     quiz: [
       {"id": "v3_q_131", "question_ar": "ما معنى 边؟", "vocabId": "v3_w_0011", "options": ["يصل / إلى", "يرجع", "جانب / ناحية", "الخارج"], "correctIndex": 2},
@@ -433,7 +433,7 @@ const HSK30_LEVEL1_LESSONS = [
       {"id": "v3_w_0295", "hanzi": "桌子", "pinyin": "zhuōzi", "meaning_ar": "طاولة", "audio": "audio/hsk30/桌子.wav", "example": {"hanzi": "一张桌子。", "pinyin": "yì zhāng zhuōzi", "meaning_ar": "طاولة واحدة."}},
       {"id": "v3_w_0298", "hanzi": "坐", "pinyin": "zuò", "meaning_ar": "يجلس / يركب", "audio": "audio/hsk30/坐.wav", "example": {"hanzi": "请坐。", "pinyin": "qǐng zuò", "meaning_ar": "تفضّل بالجلوس."}}
     ],
-    grammar: null,
+    grammar: {"title_ar": "وسيلة المواصلات", "pattern": "坐 + وسيلة + 去/来 + مكان", "explanation_ar": "الوسيلة تُذكر قبل الذهاب.", "examples": [{"hanzi": "我坐飞机去中国。", "pinyin": "wǒ zuò fēijī qù Zhōngguó", "meaning_ar": "أذهب إلى الصين بالطائرة."}, {"hanzi": "他开车回家。", "pinyin": "tā kāichē huí jiā", "meaning_ar": "يعود إلى البيت بالسيارة."}]},
     practiceSentences: [],
     quiz: [
       {"id": "v3_q_141", "question_ar": "ما معنى 车؟", "vocabId": "v3_w_0020", "options": ["يفتح / يقود", "سيارة أجرة (تاكسي)", "طائرة", "سيارة"], "correctIndex": 3},
@@ -469,7 +469,7 @@ const HSK30_LEVEL1_LESSONS = [
       {"id": "v3_w_0250", "hanzi": "学习", "pinyin": "xuéxí", "meaning_ar": "يدرس / يتعلّم", "audio": "audio/hsk30/学习.wav", "example": {"hanzi": "学习汉语。", "pinyin": "xuéxí Hànyǔ", "meaning_ar": "يتعلّم الصينية."}},
       {"id": "v3_w_0296", "hanzi": "字", "pinyin": "zì", "meaning_ar": "حرف / كلمة مكتوبة", "audio": "audio/hsk30/字.wav", "example": {"hanzi": "汉字。", "pinyin": "Hànzì", "meaning_ar": "الحرف الصيني."}}
     ],
-    grammar: null,
+    grammar: {"title_ar": "المكان قبل الفعل", "pattern": "在 + مكان + فعل", "explanation_ar": "مكان حدوث الفعل يأتي قبل الفعل.", "examples": [{"hanzi": "我在家学习。", "pinyin": "wǒ zài jiā xuéxí", "meaning_ar": "أدرس في البيت."}, {"hanzi": "她在房间里睡觉。", "pinyin": "tā zài fángjiān li shuìjiào", "meaning_ar": "تنام في الغرفة."}]},
     practiceSentences: [],
     quiz: [
       {"id": "v3_q_151", "question_ar": "ما معنى 读؟", "vocabId": "v3_w_0042", "options": ["يقرأ (بصوت)", "ينام", "يحضر حصّة", "الحروف الصينية"], "correctIndex": 0},
@@ -499,7 +499,7 @@ const HSK30_LEVEL1_LESSONS = [
       {"id": "v3_w_0288", "hanzi": "知道", "pinyin": "zhīdào", "meaning_ar": "يعرف", "audio": "audio/hsk30/知道.wav", "example": {"hanzi": "我知道。", "pinyin": "wǒ zhīdào", "meaning_ar": "أعرف."}},
       {"id": "v3_w_0290", "hanzi": "中文", "pinyin": "zhōngwén", "meaning_ar": "اللغة الصينية", "audio": "audio/hsk30/中文.wav", "example": {"hanzi": "你会说中文吗？", "pinyin": "nǐ huì shuō zhōngwén ma", "meaning_ar": "هل تتكلّم الصينية؟"}}
     ],
-    grammar: null,
+    grammar: {"title_ar": "تكرار الفعل", "pattern": "فعل + فعل", "explanation_ar": "تكرار الفعل يخفف الطلب: «جرّب أن… قليلًا».", "examples": [{"hanzi": "你看看。", "pinyin": "nǐ kànkan", "meaning_ar": "ألقِ نظرة."}, {"hanzi": "我问问老师。", "pinyin": "wǒ wènwen lǎoshī", "meaning_ar": "سأسأل المعلم."}]},
     practiceSentences: [],
     quiz: [
       {"id": "v3_q_161", "question_ar": "ما معنى 汉语؟", "vocabId": "v3_w_0069", "options": ["يقول / يتكلّم", "اللغة الصينية", "يبحث عن", "يرى (يلمح)"], "correctIndex": 1},
@@ -529,7 +529,7 @@ const HSK30_LEVEL1_LESSONS = [
       {"id": "v3_w_0225", "hanzi": "喜欢", "pinyin": "xǐhuan", "meaning_ar": "يحبّ", "audio": "audio/hsk30/喜欢.wav", "example": {"hanzi": "我喜欢中国菜。", "pinyin": "wǒ xǐhuan Zhōngguó cài", "meaning_ar": "أحب الطعام الصيني."}},
       {"id": "v3_w_0233", "hanzi": "想", "pinyin": "xiǎng", "meaning_ar": "يريد / يفكّر", "audio": "audio/hsk30/想.wav", "example": {"hanzi": "我想去中国。", "pinyin": "wǒ xiǎng qù Zhōngguó", "meaning_ar": "أريد الذهاب إلى الصين."}}
     ],
-    grammar: null,
+    grammar: {"title_ar": "أحب وأريد", "pattern": "喜欢/想 + فعل", "explanation_ar": "喜欢 للحب والهواية، و想 للرغبة.", "examples": [{"hanzi": "我喜欢看书。", "pinyin": "wǒ xǐhuan kàn shū", "meaning_ar": "أحب القراءة."}, {"hanzi": "我想看电影。", "pinyin": "wǒ xiǎng kàn diànyǐng", "meaning_ar": "أريد مشاهدة فيلم."}]},
     practiceSentences: [],
     quiz: [
       {"id": "v3_q_171", "question_ar": "ما معنى 爱؟", "vocabId": "v3_w_0001", "options": ["يحبّ", "يتّصل هاتفيًا", "يحبّ (حبًّا عميقًا)", "كتاب"], "correctIndex": 2},
@@ -558,7 +558,7 @@ const HSK30_LEVEL1_LESSONS = [
       {"id": "v3_w_0276", "hanzi": "怎么", "pinyin": "zěnme", "meaning_ar": "كيف", "audio": "audio/hsk30/怎么.wav", "example": {"hanzi": "怎么去？", "pinyin": "zěnme qù", "meaning_ar": "كيف نذهب؟"}},
       {"id": "v3_w_0277", "hanzi": "怎么样", "pinyin": "zěnmeyàng", "meaning_ar": "كيف حال... / ما رأيك", "audio": "audio/hsk30/怎么样.wav", "example": {"hanzi": "这个怎么样？", "pinyin": "zhège zěnmeyàng", "meaning_ar": "ما رأيك في هذا؟"}}
     ],
-    grammar: null,
+    grammar: {"title_ar": "أدوات السؤال 吗 و呢", "pattern": "جملة + 吗？ / اسم + 呢？", "explanation_ar": "吗 تحوّل الجملة إلى سؤال نعم/لا، و呢 تعني «وماذا عن؟». ونفي 有 هو 没有.", "examples": [{"hanzi": "你会说汉语吗？", "pinyin": "nǐ huì shuō Hànyǔ ma", "meaning_ar": "هل تتكلم الصينية؟"}, {"hanzi": "我很好，你呢？", "pinyin": "wǒ hěn hǎo, nǐ ne", "meaning_ar": "أنا بخير، وأنت؟"}]},
     practiceSentences: [],
     quiz: [
       {"id": "v3_q_181", "question_ar": "ما معنى 吧؟", "vocabId": "v3_w_0003", "options": ["من", "يجوز / يمكن", "لا يوجد / ليس لديه", "أداة اقتراح في آخر الجملة (مثل \"هيا\")"], "correctIndex": 3},
@@ -593,7 +593,7 @@ const HSK30_LEVEL1_LESSONS = [
       {"id": "v3_w_0242", "hanzi": "新", "pinyin": "xīn", "meaning_ar": "جديد", "audio": "audio/hsk30/新.wav", "example": {"hanzi": "这是我的新手机。", "pinyin": "zhè shì wǒ de xīn shǒujī", "meaning_ar": "هذا هاتفي الجديد."}},
       {"id": "v3_w_0285", "hanzi": "真", "pinyin": "zhēn", "meaning_ar": "فعلًا / حقًّا", "audio": "audio/hsk30/真.wav", "example": {"hanzi": "这个真好吃。", "pinyin": "zhège zhēn hǎochī", "meaning_ar": "هذا لذيذ حقًّا."}}
     ],
-    grammar: null,
+    grammar: {"title_ar": "الصفة كخبر مع 很", "pattern": "فاعل + 很 + صفة", "explanation_ar": "لا نستخدم 是 قبل الصفة، بل 很 غالبًا.", "examples": [{"hanzi": "她很高兴。", "pinyin": "tā hěn gāoxìng", "meaning_ar": "هي سعيدة."}, {"hanzi": "今天很冷。", "pinyin": "jīntiān hěn lěng", "meaning_ar": "الجو اليوم بارد."}]},
     practiceSentences: [],
     quiz: [
       {"id": "v3_q_191", "question_ar": "ما معنى 大؟", "vocabId": "v3_w_0024", "options": ["كبير", "جميل (شكلًا)", "جيد (hǎo) — وبقراءة hào: يحب / يميل إلى", "مشغول"], "correctIndex": 0},
@@ -623,7 +623,7 @@ const HSK30_LEVEL1_LESSONS = [
       {"id": "v3_w_0267", "hanzi": "雨", "pinyin": "yǔ", "meaning_ar": "مطر", "audio": "audio/hsk30/雨.wav", "example": {"hanzi": "雨很大。", "pinyin": "yǔ hěn dà", "meaning_ar": "المطر غزير."}},
       {"id": "v3_w_0287", "hanzi": "只", "pinyin": "zhī", "meaning_ar": "(وحدة عدّ للحيوانات)", "audio": "audio/hsk30/只.wav", "example": {"hanzi": "我有一只狗。", "pinyin": "wǒ yǒu yì zhī gǒu", "meaning_ar": "لديّ كلب."}}
     ],
-    grammar: null,
+    grammar: {"title_ar": "الجملة بلا فاعل للطقس", "pattern": "下 + 雨/雪", "explanation_ar": "للمطر والثلج نبدأ بالفعل 下 دون فاعل.", "examples": [{"hanzi": "今天下雨。", "pinyin": "jīntiān xià yǔ", "meaning_ar": "تمطر اليوم."}, {"hanzi": "明天下雪。", "pinyin": "míngtiān xià xuě", "meaning_ar": "ستثلج غدًا."}]},
     practiceSentences: [],
     quiz: [
       {"id": "v3_q_201", "question_ar": "ما معنى 病؟", "vocabId": "v3_w_0012", "options": ["ملابس", "مرض / يمرض", "مطر", "يمرض"], "correctIndex": 1},
@@ -651,7 +651,7 @@ const HSK30_LEVEL1_LESSONS = [
       {"id": "v3_w_0270", "hanzi": "再", "pinyin": "zài", "meaning_ar": "مرة أخرى (في المستقبل)", "audio": "audio/hsk30/再.wav", "example": {"hanzi": "我们再见。", "pinyin": "wǒmen zàijiàn", "meaning_ar": "نلتقي مجددًا."}},
       {"id": "v3_w_0286", "hanzi": "正在", "pinyin": "zhèngzài", "meaning_ar": "(يفعل الآن)", "audio": "audio/hsk30/正在.wav", "example": {"hanzi": "我正在吃饭。", "pinyin": "wǒ zhèngzài chīfàn", "meaning_ar": "أنا أتناول الطعام الآن."}}
     ],
-    grammar: null,
+    grammar: {"title_ar": "الحدث الجاري بـ 正在", "pattern": "فاعل + 正在 + فعل", "explanation_ar": "تدل على أن الفعل يحدث الآن.", "examples": [{"hanzi": "我正在吃饭。", "pinyin": "wǒ zhèngzài chīfàn", "meaning_ar": "أنا آكل الآن."}, {"hanzi": "他正在打电话。", "pinyin": "tā zhèngzài dǎ diànhuà", "meaning_ar": "هو يتحدث في الهاتف الآن."}]},
     practiceSentences: [],
     quiz: [
       {"id": "v3_q_211", "question_ar": "ما معنى 不؟", "vocabId": "v3_w_0013", "options": ["صحيح", "و", "لا / ليس (نفي)", "أيضًا"], "correctIndex": 2},
